@@ -106,21 +106,21 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
           <KostelleLogoFull size={92} />
           <div>
             <h2 className="font-display text-3xl font-extrabold text-[#111827] tracking-tight leading-tight">
-              Mulai cari kos atau kelola kamar dalam hitungan menit.
+              Mulai pengajuan sewa atau kelola hunian kos dalam beberapa menit.
             </h2>
             <p className="text-sm text-[#4B5563] mt-3 leading-relaxed">
-              Pendaftaran gratis tanpa biaya tambahan. Data akun tersimpan aman untuk pengajuan sewa
-              atau pengelolaan properti kos Anda.
+              Pendaftaran gratis tanpa biaya layanan tambahan. Data akun tersimpan aman untuk
+              kebutuhan sewa kamar maupun pengelolaan unit kos Anda.
             </p>
           </div>
           <div className="space-y-2.5 text-sm text-[#111827] border-t border-[#E5E7EB] pt-5">
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" />
-              <span>Ajukan sewa &amp; unggah KTP langsung dari web</span>
+              <span>Ajukan sewa &amp; unggah dokumen KTP langsung secara daring</span>
             </div>
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" />
-              <span>Kelola properti, unit kamar &amp; tagihan penyewa</span>
+              <span>Kelola properti, ketersediaan unit &amp; penagihan penghuni</span>
             </div>
           </div>
         </div>

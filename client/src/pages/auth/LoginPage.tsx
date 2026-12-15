@@ -135,11 +135,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           <KostelleLogoFull size={92} />
           <div>
             <h2 className="font-display text-3xl font-extrabold text-[#111827] tracking-tight leading-tight">
-              Satu akun untuk cari kos maupun kelola properti.
+              Satu akun terintegrasi untuk penyewa maupun pengelola kos.
             </h2>
             <p className="text-sm text-[#4B5563] mt-3 leading-relaxed">
-              Masuk sebagai Pencari Kos untuk mengajukan sewa &amp; membayar tagihan bulanan, atau
-              sebagai Pemilik Kos untuk mengelola okupansi dan pemasukan.
+              Masuk sebagai Pencari Kos untuk mengajukan sewa serta melunasi tagihan bulanan,
+              atau sebagai Pemilik Kos untuk memantau okupansi kamar dan arus kas properti.
             </p>
           </div>
           <div className="space-y-2.5 text-sm text-[#111827] border-t border-[#E5E7EB] pt-5">
@@ -270,7 +270,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 
           <div className="mt-5 pt-4 border-t border-[#E5E7EB]">
             <p className="text-[11px] font-semibold text-[#6B7280] mb-2">
-              Isi cepat akun demo untuk uji coba:
+              Akses cepat akun demo untuk pengujian:
             </p>
             <div className="grid grid-cols-2 gap-2">
               <button

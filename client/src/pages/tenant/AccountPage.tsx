@@ -234,14 +234,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 Belum ada kos favorit
               </p>
               <p className="text-xs text-[#6B7280] mt-1 mb-5">
-                Ketuk ikon hati pada katalog kos untuk menyimpannya di sini.
+                Ketuk ikon hati pada daftar pilihan kos untuk menyimpannya di sini.
               </p>
               <button
                 type="button"
                 onClick={() => onNavigate({ name: 'search' })}
                 className="px-4 py-2 rounded-lg bg-[#4B3F35] text-white text-xs font-bold"
               >
-                Jelajahi Katalog Kos
+                Jelajahi Pilihan Kos
               </button>
             </div>
           ) : (

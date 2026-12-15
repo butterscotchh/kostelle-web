@@ -194,7 +194,7 @@ export const OwnerDashboardPage: React.FC<OwnerDashboardPageProps> = ({
 
         <div className="bg-white border border-[#E5E7EB] rounded-xl p-5 flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between text-xs font-semibold text-[#6B7280]">
-            <span>Menunggu ACC</span>
+            <span>Menunggu Persetujuan</span>
             <Clock className="w-4 h-4 text-[#B45309]" />
           </div>
           <div>
@@ -343,7 +343,7 @@ export const OwnerDashboardPage: React.FC<OwnerDashboardPageProps> = ({
                             className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-[#10B981] hover:bg-[#059669] text-white text-xs font-bold"
                           >
                             <Check className="w-3.5 h-3.5" />
-                            <span>ACC &amp; Tagih</span>
+                            <span>Setujui &amp; Tagih</span>
                           </button>
                         </div>
                       )}

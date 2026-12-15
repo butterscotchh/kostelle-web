@@ -109,7 +109,7 @@ export const AppNavigation: React.FC<AppNavigationProps> = ({
             </span>
           </button>
 
-          {/* Zone 2: Inline Search (Tenant Marketplace) + Navigation */}
+          {/* Zone 2: Inline Search (Tenant Discovery) + Navigation */}
           <div className="hidden md:flex items-center gap-6 flex-1 justify-center max-w-3xl">
             {role !== 'OWNER' && (
               <form onSubmit={handleHeaderSearchSubmit} className="relative flex-1 max-w-md">
@@ -123,7 +123,7 @@ export const AppNavigation: React.FC<AppNavigationProps> = ({
                       onNavigate({ name: 'search' });
                     }
                   }}
-                  placeholder="Cari nama kos, area UGM, Pogung..."
+                  placeholder="Cari nama kos, kawasan UGM, Pogung..."
                   className="w-full h-10 pl-10 pr-4 rounded-lg border border-[#E5E7EB] bg-[#F8F9FA] text-sm text-[#111827] placeholder:text-[#6B7280] focus:outline-none focus:bg-white focus:border-[#4B3F35] transition-colors"
                 />
               </form>

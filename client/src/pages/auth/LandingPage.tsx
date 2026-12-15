@@ -75,14 +75,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               onClick={onExploreAsGuest}
               className="hover:text-[#111827] transition-colors whitespace-nowrap"
             >
-              Katalog Kos
+              Pilihan Kos
             </button>
             <button
               type="button"
               onClick={() => goRegister('OWNER')}
               className="hover:text-[#111827] transition-colors whitespace-nowrap"
             >
-              Daftarkan Properti
+              Kelola Properti Anda
             </button>
             <button
               type="button"
@@ -118,16 +118,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#047857]">
               <MapPin className="w-4 h-4 text-[#10B981]" />
-              <span>Area Sleman, Pogung &amp; Sekitar Kampus UGM</span>
+              <span>Kawasan Sleman, Pogung &amp; Sekitar Kampus UGM</span>
             </div>
 
             <h1 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[#111827] tracking-tight leading-[1.12]">
-              Cari kos terverifikasi dekat kampus, ajukan sewa &amp; bayar dalam satu tempat.
+              Sewa kamar kos terverifikasi dekat kampus, pengajuan hingga tagihan dalam satu layanan.
             </h1>
 
             <p className="text-base text-[#4B5563] leading-relaxed max-w-2xl">
-              Bandingkan harga kamar, fasilitas lengkap, estimasi biaya listrik-air-laundry, hingga
-              jarak akurat ke UGM sebelum mengajukan sewa secara online.
+              Tinjau tarif sewa kamar, fasilitas lengkap, estimasi biaya listrik, air, serta
+              laundry, hingga jarak akurat menuju UGM sebelum mengajukan sewa secara daring.
             </p>
 
             {/* Tokopedia / Mamikos Style Search Input */}
@@ -195,10 +195,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <KostelleLogoFull size={76} />
                 <div>
                   <p className="font-display text-sm font-bold text-[#111827]">
-                    Marketplace Kos Transparan
+                    Layanan Sewa Kos Terkurasi
                   </p>
                   <p className="text-xs text-[#6B7280] mt-1 leading-relaxed">
-                    Semua rincian kamar, tagihan bulanan, &amp; bukti bayar tercatat rapi.
+                    Seluruh rincian kamar, tagihan bulanan, dan bukti pembayaran tercatat sistematis.
                   </p>
                 </div>
               </div>
@@ -227,7 +227,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     BCA Virtual Account &amp; QRIS
                   </p>
                   <p className="font-display text-base font-bold mt-1">
-                    Pembayaran sewa bulanan otomatis terhubung ke tagihan pemilik.
+                    Pembayaran sewa bulanan terhubung langsung ke catatan tagihan pengelola.
                   </p>
                 </div>
                 <ShieldCheck className="w-8 h-8 text-[#10B981] shrink-0" />
@@ -237,15 +237,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
-      {/* Catalog Preview Grid (Tokopedia/Mamikos Product Row) */}
+      {/* Curated Rental Units Section */}
       <section className="max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <h2 className="font-display text-2xl font-extrabold text-[#111827] tracking-tight">
-              Rekomendasi Kos Populer
+              Pilihan Kos Terkurasi
             </h2>
             <p className="text-sm text-[#6B7280] mt-1">
-              Pilihan kamar terverifikasi dengan rincian biaya bulanan lengkap
+              Hunian sewa terverifikasi dengan rincian biaya operasional bulanan yang jelas
             </p>
           </div>
           <button
@@ -253,7 +253,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             onClick={onExploreAsGuest}
             className="inline-flex items-center gap-1.5 text-sm font-bold text-[#047857] hover:text-[#065F46] whitespace-nowrap"
           >
-            <span>Lihat Semua Katalog ({kosList.length})</span>
+            <span>Lihat Semua Pilihan ({kosList.length})</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -289,28 +289,28 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <div className="space-y-2">
               <CheckCircle2 className="w-5 h-5 text-[#10B981]" />
               <h3 className="font-display text-sm font-bold text-[#111827]">
-                Biaya Transparan
+                Rincian Biaya Jelas
               </h3>
               <p className="text-xs text-[#6B7280] leading-relaxed">
-                Estimasi listrik, air, dan laundry terlihat jelas sebelum pengajuan sewa dikirim.
+                Komponen tarif kamar, listrik, air, dan layanan laundry tercantum transparan sejak awal.
               </p>
             </div>
             <div className="space-y-2">
               <Sparkles className="w-5 h-5 text-[#4B3F35]" />
               <h3 className="font-display text-sm font-bold text-[#111827]">
-                Pengajuan Online
+                Pengajuan Sewa Daring
               </h3>
               <p className="text-xs text-[#6B7280] leading-relaxed">
-                Unggah identitas KTP, pilih durasi sewa, dan pantau status persetujuan pemilik.
+                Lengkapi profil penyewa, unggah KTP, tentukan durasi tinggal, dan pantau persetujuan.
               </p>
             </div>
             <div className="space-y-2">
               <Building2 className="w-5 h-5 text-[#10B981]" />
               <h3 className="font-display text-sm font-bold text-[#111827]">
-                Portal Pemilik Kos
+                Manajemen Hunian Terpadu
               </h3>
               <p className="text-xs text-[#6B7280] leading-relaxed">
-                Kelola unit kamar, terima pengajuan penyewa, dan verifikasi pembayaran QRIS/VA.
+                Kelola unit kamar, tinjau calon penghuni, dan verifikasi pembayaran QRIS maupun VA.
               </p>
             </div>
           </div>
@@ -318,10 +318,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="lg:col-span-5 lg:border-l lg:border-[#E5E7EB] lg:pl-8 flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-start justify-between gap-4">
             <div>
               <h3 className="font-display text-lg font-extrabold text-[#111827]">
-                Punya Properti Kos di Sleman?
+                Kelola Properti Kos Anda Secara Profesional
               </h3>
               <p className="text-xs text-[#6B7280] mt-1 leading-relaxed">
-                Pasarkan kamar kosong dan kelola tagihan penghuni dari satu dasbor web.
+                Daftarkan kamar kosong Anda dan kelola okupansi penghuni serta penagihan sewa dari satu dasbor.
               </p>
             </div>
             <button
@@ -329,7 +329,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               onClick={() => goRegister('OWNER')}
               className="px-5 py-2.5 rounded-lg bg-[#4B3F35] hover:bg-[#3A3028] text-white text-sm font-semibold transition-colors whitespace-nowrap"
             >
-              Daftar Mitra Pemilik Kos
+              Daftar sebagai Pengelola Kos
             </button>
           </div>
         </div>
@@ -342,7 +342,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <KostelleLogoMark size={30} />
             <span className="font-display text-base font-bold text-[#4B3F35]">Kostelle</span>
             <span className="text-xs text-[#6B7280]">
-              · Marketplace Kos &amp; Manajemen Sewa
+              · Layanan Sewa Kos &amp; Manajemen Hunian
             </span>
           </div>
           <div className="flex items-center gap-5 text-xs font-semibold text-[#6B7280]">
@@ -351,7 +351,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               onClick={onExploreAsGuest}
               className="hover:text-[#111827] transition-colors"
             >
-              Cari Kos
+              Pilihan Kos
             </button>
             <button
               type="button"
@@ -365,7 +365,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               onClick={() => goLogin('OWNER')}
               className="hover:text-[#111827] transition-colors"
             >
-              Masuk Pemilik
+              Masuk Pengelola
             </button>
           </div>
         </div>

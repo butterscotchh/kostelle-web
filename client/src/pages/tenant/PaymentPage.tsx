@@ -161,7 +161,7 @@ export const PaymentPage: React.FC<PaymentPageProps> = ({
             {paymentMethod === 'VA' ? (
               <div className="p-4 sm:p-5 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB] space-y-3">
                 <p className="text-xs font-semibold text-[#6B7280]">
-                  Nomor Virtual Account BCA (Kostelle Properti)
+                  Nomor Virtual Account BCA (Rekening Resmi Kostelle)
                 </p>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="font-mono-code text-xl font-bold tracking-wide text-[#111827]">
@@ -177,8 +177,8 @@ export const PaymentPage: React.FC<PaymentPageProps> = ({
                   </button>
                 </div>
                 <p className="text-xs text-[#6B7280] leading-relaxed">
-                  Transfer sesuai nominal tagihan melalui m-BCA, ATM BCA, atau internet banking, lalu
-                  kirim konfirmasi pembayaran di bawah ini.
+                  Lakukan transfer sesuai nominal tagihan melalui m-BCA, ATM BCA, atau internet
+                  banking, lalu kirimkan konfirmasi pembayaran di bawah ini.
                 </p>
               </div>
             ) : (

@@ -160,7 +160,7 @@ export const OwnerAccountPage: React.FC<OwnerAccountPageProps> = ({
               <p className="font-display text-xl font-extrabold text-[#B45309] tabular-nums">
                 {pendingAppsCount}
               </p>
-              <p className="text-[11px] font-medium text-[#6B7280]">Menunggu ACC</p>
+              <p className="text-[11px] font-medium text-[#6B7280]">Menunggu Persetujuan</p>
             </div>
           </div>
         </div>

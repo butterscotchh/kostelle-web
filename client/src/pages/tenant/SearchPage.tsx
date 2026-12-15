@@ -241,12 +241,12 @@ export const SearchPage: React.FC<SearchPageProps> = ({ onNavigate }) => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-        {/* Desktop Persistent Left Filter Sidebar (Tokopedia / Mamikos Catalog Pattern) */}
+        {/* Desktop Persistent Left Filter Sidebar */}
         <aside className="hidden lg:block lg:col-span-3 sticky top-24 bg-white border border-[#E5E7EB] rounded-xl p-5">
           <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#E5E7EB]">
             <div className="flex items-center gap-2">
               <SlidersHorizontal className="w-4 h-4 text-[#4B3F35]" />
-              <h2 className="font-display text-sm font-extrabold text-[#111827]">Filter Katalog</h2>
+              <h2 className="font-display text-sm font-extrabold text-[#111827]">Filter Pencarian</h2>
             </div>
             {(activeFilterCount > 0 || searchQuery) && (
               <button
@@ -262,17 +262,17 @@ export const SearchPage: React.FC<SearchPageProps> = ({ onNavigate }) => {
           {renderFilterSections()}
         </aside>
 
-        {/* Main Marketplace Catalog Area */}
+        {/* Main Kos Rental Listing Area */}
         <section className="lg:col-span-9 space-y-5">
           {/* Catalog Header & View Switcher */}
           <div className="bg-white border border-[#E5E7EB] rounded-xl px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h1 className="font-display text-xl sm:text-2xl font-extrabold text-[#111827] tracking-tight">
-                Katalog Kos Sekitar UGM &amp; Sleman
+                Pilihan Kos Sewa di Kawasan UGM &amp; Sleman
               </h1>
               <p className="text-xs sm:text-sm text-[#6B7280] mt-0.5 tabular-nums">
                 Menampilkan <strong className="text-[#111827]">{filteredKosList.length}</strong>{' '}
-                properti kos terverifikasi
+                hunian sewa terverifikasi
                 {searchQuery ? ` untuk "${searchQuery}"` : ''}
               </p>
             </div>
@@ -393,17 +393,17 @@ export const SearchPage: React.FC<SearchPageProps> = ({ onNavigate }) => {
           {filteredKosList.length === 0 ? (
             <div className="bg-white border border-[#E5E7EB] rounded-xl p-12 text-center">
               <p className="font-display text-lg font-bold text-[#111827]">
-                Tidak ada kos yang sesuai filter Anda
+                Belum ada kamar kos yang sesuai kriteria Anda
               </p>
               <p className="text-sm text-[#6B7280] mt-1 mb-5">
-                Coba ubah kata kunci pencarian atau reset filter untuk melihat semua pilihan kos.
+                Sesuaikan kata kunci pencarian atau atur ulang filter untuk melihat seluruh pilihan hunian.
               </p>
               <button
                 type="button"
                 onClick={resetFilters}
                 className="px-5 py-2.5 rounded-lg bg-[#4B3F35] hover:bg-[#3A3028] text-white text-sm font-semibold transition-colors"
               >
-                Reset Semua Filter
+                Atur Ulang Filter
               </button>
             </div>
           ) : viewMode === 'map' ? (

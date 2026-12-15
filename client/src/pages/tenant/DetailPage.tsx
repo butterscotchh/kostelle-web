@@ -63,7 +63,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
           onClick={() => onNavigate({ name: 'search' })}
           className="mt-4 px-5 py-2.5 rounded-lg bg-[#4B3F35] text-white text-sm font-semibold"
         >
-          Kembali ke Katalog
+          Kembali ke Daftar Kos
         </button>
       </div>
     );
@@ -283,7 +283,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
 
             <div className="border-t border-[#E5E7EB] pt-4 space-y-2.5 text-sm">
               <p className="font-display text-xs font-bold uppercase tracking-wider text-[#6B7280]">
-                Rincian Estimasi Bulanan
+                Rincian Estimasi Biaya Bulanan
               </p>
               <div className="flex justify-between text-[#4B5563]">
                 <span>Sewa kamar</span>
@@ -344,7 +344,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
             <div className="flex items-start gap-2 text-xs text-[#6B7280] pt-1">
               <ShieldCheck className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
               <span>
-                Pembayaran dilakukan setelah pemilik kos menyetujui pengajuan kamar Anda.
+                Pembayaran sewa dilakukan setelah pengelola kos menyetujui pengajuan kamar Anda.
               </span>
             </div>
           </div>
@@ -398,12 +398,12 @@ export const DetailPage: React.FC<DetailPageProps> = ({
         <div className="fixed inset-0 z-50 bg-[#111827]/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white border border-[#E5E7EB] rounded-2xl w-full max-w-md p-6 shadow-xl space-y-4">
             <h3 className="font-display text-lg font-bold text-[#111827]">
-              Masuk untuk Mengajukan Sewa
+              Masuk untuk Melanjutkan Pengajuan
             </h3>
             <p className="text-sm text-[#4B5563] leading-relaxed">
               Untuk mengajukan sewa kamar di <strong>{kos.name}</strong>, silakan masuk atau
               daftar sebagai Pencari Kos terlebih dahulu. Anda akan langsung diarahkan kembali ke
-              formulir pengajuan.
+              formulir pengajuan sewa.
             </p>
             <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
               <button

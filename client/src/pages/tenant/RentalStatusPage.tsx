@@ -76,10 +76,10 @@ export const RentalStatusPage: React.FC<RentalStatusPageProps> = ({
     <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
       <div className="border-b border-[#E5E7EB] pb-4">
         <h1 className="font-display text-2xl font-extrabold text-[#111827] tracking-tight">
-          Sewa &amp; Hunian Saya
+          Hunian &amp; Pengajuan Saya
         </h1>
         <p className="text-sm text-[#6B7280] mt-0.5">
-          Status kamar yang sedang ditempati dan riwayat pengajuan sewa Anda
+          Pantau kamar kos yang sedang Anda tempati beserta seluruh riwayat pengajuan sewa
         </p>
       </div>
 
@@ -100,7 +100,7 @@ export const RentalStatusPage: React.FC<RentalStatusPageProps> = ({
                   Belum ada kamar aktif
                 </p>
                 <p className="text-xs text-[#6B7280]">
-                  Jelajahi katalog kos dan ajukan sewa untuk mulai menempati kamar.
+                  Telusuri pilihan kos terverifikasi dan ajukan sewa untuk mulai menempati kamar.
                 </p>
               </div>
             </div>
@@ -109,7 +109,7 @@ export const RentalStatusPage: React.FC<RentalStatusPageProps> = ({
               onClick={() => onNavigate({ name: 'search' })}
               className="px-4 py-2.5 rounded-lg bg-[#4B3F35] hover:bg-[#3A3028] text-white text-xs font-bold whitespace-nowrap"
             >
-              Cari Kos Sekarang
+              Jelajahi Pilihan Kos
             </button>
           </div>
         ) : (

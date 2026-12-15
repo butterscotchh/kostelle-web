@@ -87,18 +87,16 @@ export const PaymentPage: React.FC<PaymentPageProps> = ({
     reader.readAsDataURL(file);
   };
 
-  const handlePaySubmit = () => {
+  const handlePaySubmit = async () => {
     if (!canSubmit || isSubmitting) return;
     setIsSubmitting(true);
-    setTimeout(() => {
-      const methodLabel = paymentMethod === 'VA' ? 'BCA Virtual Account' : 'QRIS';
-      const res = submitInvoicePayment(invoice.invoiceId, proofUri, methodLabel);
-      setIsSubmitting(false);
-      onShowToast(
-        res.message || 'Konfirmasi pembayaran terkirim.',
-        res.ok ? 'success' : 'error'
-      );
-    }, 350);
+    const methodLabel = paymentMethod === 'VA' ? 'BCA Virtual Account' : 'QRIS';
+    const res = await submitInvoicePayment(invoice.invoiceId, proofUri, methodLabel);
+    setIsSubmitting(false);
+    onShowToast(
+      res.message || 'Konfirmasi pembayaran terkirim.',
+      res.ok ? 'success' : 'error'
+    );
   };
 
   return (

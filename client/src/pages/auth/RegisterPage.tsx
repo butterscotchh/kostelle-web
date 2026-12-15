@@ -34,7 +34,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
   const [showPassword, setShowPassword] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const nameErr = validateFullName(fullName);
     if (nameErr) {
@@ -57,7 +57,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
       return;
     }
 
-    const res = registerWithRole(fullName, email, password, selectedRole, phoneNumber);
+    const res = await registerWithRole(fullName, email, password, selectedRole, phoneNumber);
     if (!res.ok) {
       setFormError(res.message || 'Gagal membuat akun.');
       return;

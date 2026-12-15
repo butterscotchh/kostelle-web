@@ -1,8 +1,4 @@
 {
   "name": "Kostelle",
-  "description": "Marketplace kos dan manajemen sewa untuk pencari kos dan pemilik kos dengan pencarian berbasis lokasi, pengajuan sewa, pembayaran BCA VA & QRIS, serta portal pemilik.",
-  "requestFramePermissions": [
-    "geolocation",
-    "camera"
-  ]
+  "description": "Marketplace kos dan manajemen sewa untuk pencari kos dan pemilik kos dengan pencarian berbasis lokasi, pengajuan sewa, pembayaran BCA VA & QRIS, serta portal pemilik."
 }

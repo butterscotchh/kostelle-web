@@ -150,7 +150,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ onNavigate }) => {
         )}
       </div>
 
-      {/* GPS Status Banner */}
+      {/* Campus Reference Distance Banner */}
       <div className="bg-[#EFEAE4]/70 border border-[#E2E8F0] rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 text-xs sm:text-sm">
           {gpsState.status === 'loading' ? (
@@ -159,34 +159,20 @@ export const SearchPage: React.FC<SearchPageProps> = ({ onNavigate }) => {
             <Crosshair className="w-4 h-4 text-[#6F5E4E] shrink-0" />
           )}
           <span className="font-medium text-[#1E293B]">
-            {gpsState.status === 'idle' &&
-              'Aktifkan GPS untuk menghitung jarak kos secara akurat dari posisi Anda.'}
-            {gpsState.status === 'loading' && 'Mengambil koordinat GPS Anda...'}
-            {gpsState.status === 'ready' &&
-              `Jarak dihitung dari lokasi Anda (${gpsState.updatedAtLabel}).`}
-            {gpsState.status === 'denied' &&
-              'Izin lokasi ditolak browser. Anda dapat mengizinkan akses atau gunakan titik UGM.'}
-            {gpsState.status === 'unavailable' && gpsState.message}
+            {gpsState.status === 'ready'
+              ? `Jarak dihitung dari titik kampus (${gpsState.updatedAtLabel}).`
+              : 'Hitung jarak kos dari titik pusat Kampus UGM tanpa memerlukan izin lokasi perangkat.'}
           </span>
         </div>
 
         <div className="flex items-center gap-2">
-          {(gpsState.status === 'denied' || gpsState.status === 'unavailable') && (
-            <button
-              type="button"
-              onClick={useCampusMockLocation}
-              className="px-3 py-1.5 rounded-xl border border-[#6F5E4E] text-[#534538] hover:bg-white text-xs font-semibold whitespace-nowrap transition-colors"
-            >
-              Gunakan Titik UGM
-            </button>
-          )}
           <button
             type="button"
             onClick={refreshUserLocation}
             disabled={gpsState.status === 'loading'}
             className="px-3.5 py-1.5 rounded-xl bg-[#6F5E4E] hover:bg-[#534538] disabled:opacity-60 text-white text-xs font-semibold whitespace-nowrap transition-colors"
           >
-            {gpsState.status === 'ready' ? 'Perbarui Lokasi' : 'Aktifkan GPS'}
+            {gpsState.status === 'ready' ? 'Hitung Ulang Jarak' : 'Hitung Jarak dari UGM'}
           </button>
         </div>
       </div>

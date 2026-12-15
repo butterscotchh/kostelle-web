@@ -1,0 +1,38 @@
+[
+  {
+    "id": "APP-2026-002",
+    "kosId": 2,
+    "kosName": "Kos Taman Sari",
+    "roomNumber": "B-03",
+    "monthlyPrice": 1350000,
+    "fullName": "Raka Pratama",
+    "phoneNumber": "081398765432",
+    "email": "raka.pratama@mail.umn.ac.id",
+    "rentalDuration": "6 Bulan",
+    "startDate": "10 Des 2026",
+    "startDateIso": "2026-12-10",
+    "notes": "Mohon kamar dekat area parkir motor",
+    "status": "Pending",
+    "invoiceId": "",
+    "submittedAt": "6 Des 2026",
+    "ktpImageUri": ""
+  },
+  {
+    "id": "APP-2026-001",
+    "kosId": 1,
+    "kosName": "Kos Cemara Residence",
+    "roomNumber": "A-07",
+    "monthlyPrice": 1200000,
+    "fullName": "Nadia Putri",
+    "phoneNumber": "081234567890",
+    "email": "nadia.putri@mail.umn.ac.id",
+    "rentalDuration": "6 Bulan",
+    "startDate": "1 Okt 2026",
+    "startDateIso": "2026-10-01",
+    "notes": "Lantai 2 dekat jendela",
+    "status": "Disetujui",
+    "invoiceId": "INV-202611-A07",
+    "submittedAt": "28 Sep 2026",
+    "ktpImageUri": ""
+  }
+]

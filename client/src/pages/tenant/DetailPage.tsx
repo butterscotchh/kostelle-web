@@ -220,7 +220,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
                 <p className="text-xs text-[#64748B] mt-0.5">
                   {kos.distanceToCampus}
                   {gpsState.status === 'ready' &&
-                    ` · ${formatDistanceLabel(kos.distanceMeters)} dari lokasi GPS Anda`}
+                    ` · ${formatDistanceLabel(kos.distanceMeters)} dari titik kampus UGM`}
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -230,7 +230,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E2E8F0] hover:bg-slate-50 text-xs font-semibold text-[#1E293B]"
                 >
                   <Crosshair className="w-3.5 h-3.5 text-[#6F5E4E]" />
-                  <span>Cek Jarak GPS</span>
+                  <span>Cek Jarak UGM</span>
                 </button>
                 <button
                   type="button"

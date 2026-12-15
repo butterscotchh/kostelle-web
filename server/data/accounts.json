@@ -1,0 +1,26 @@
+{
+  "nadia.putri@mail.umn.ac.id": {
+    "email": "nadia.putri@mail.umn.ac.id",
+    "password": "password123",
+    "fullName": "Nadia Putri",
+    "role": "TENANT",
+    "phoneNumber": "081234567890",
+    "address": "Sleman, Yogyakarta",
+    "occupationOrBusiness": "Mahasiswa UGM",
+    "emergencyOrBankInfo": "Ibu Sari · 081298765432",
+    "bio": "Mahasiswi tingkat akhir, mencari kos tenang dekat kampus.",
+    "profileImageUri": ""
+  },
+  "pemilik@kostelle.id": {
+    "email": "pemilik@kostelle.id",
+    "password": "password123",
+    "fullName": "Ibu Ratna Wijaya",
+    "role": "OWNER",
+    "phoneNumber": "081122334455",
+    "address": "Jl. Kaliurang Km 4,5, Sleman",
+    "occupationOrBusiness": "Kostelle Properti",
+    "emergencyOrBankInfo": "BCA 8808012345",
+    "bio": "Pengelola properti kos eksklusif area Sleman & UGM.",
+    "profileImageUri": ""
+  }
+}

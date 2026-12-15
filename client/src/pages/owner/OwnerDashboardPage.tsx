@@ -308,8 +308,8 @@ export const OwnerDashboardPage: React.FC<OwnerDashboardPageProps> = ({
                       <div className="flex items-center gap-2 ml-auto">
                         <button
                           type="button"
-                          onClick={() => {
-                            const res = rejectApplication(app.id);
+                          onClick={async () => {
+                            const res = await rejectApplication(app.id);
                             onShowToast(
                               res.message || 'Pengajuan ditolak.',
                               res.ok ? 'info' : 'error'
@@ -322,8 +322,8 @@ export const OwnerDashboardPage: React.FC<OwnerDashboardPageProps> = ({
                         </button>
                         <button
                           type="button"
-                          onClick={() => {
-                            const res = approveApplication(app.id);
+                          onClick={async () => {
+                            const res = await approveApplication(app.id);
                             onShowToast(
                               res.message || 'Pengajuan disetujui.',
                               res.ok ? 'success' : 'error'

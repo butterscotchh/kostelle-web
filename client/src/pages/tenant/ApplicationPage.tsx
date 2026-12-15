@@ -1,12 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import {
   AlertCircle,
-  Camera,
   CheckCircle2,
   FileText,
   Trash2,
   Upload,
-  X,
 } from 'lucide-react';
 import { useKostella } from '../../context/KostellaContext';
 import { AppRoute } from '../../types/kostelle';
@@ -54,20 +52,6 @@ export const ApplicationPage: React.FC<ApplicationPageProps> = ({
   const [ktpImageUri, setKtpImageUri] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // Camera capture modal state
-  const [showCameraModal, setShowCameraModal] = useState(false);
-  const [cameraError, setCameraError] = useState<string | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const streamRef = useRef<MediaStream | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (streamRef.current) {
-        streamRef.current.getTracks().forEach((t) => t.stop());
-      }
-    };
-  }, []);
-
   if (!kos) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-12 text-center">
@@ -96,47 +80,7 @@ export const ApplicationPage: React.FC<ApplicationPageProps> = ({
     reader.readAsDataURL(file);
   };
 
-  const openCamera = async () => {
-    setCameraError(null);
-    setShowCameraModal(true);
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'environment' },
-      });
-      streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-      }
-    } catch {
-      setCameraError(
-        'Kamera tidak dapat diakses di perangkat atau izin ditolak. Silakan unggah file gambar/PDF KTP.'
-      );
-    }
-  };
-
-  const closeCamera = () => {
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach((t) => t.stop());
-      streamRef.current = null;
-    }
-    setShowCameraModal(false);
-  };
-
-  const capturePhoto = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    const canvas = document.createElement('canvas');
-    canvas.width = video.videoWidth || 640;
-    canvas.height = video.videoHeight || 480;
-    const ctx = canvas.getContext('2d');
-    if (ctx) {
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-      setKtpImageUri(canvas.toDataURL('image/jpeg', 0.85));
-    }
-    closeCamera();
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const nameErr = validateFullName(fullName);
     if (nameErr) {
@@ -155,7 +99,7 @@ export const ApplicationPage: React.FC<ApplicationPageProps> = ({
     }
 
     const startDate = formatShortDate(parseIsoDateOrToday(startDateIso));
-    const res = submitApplication(kos.id, {
+    const res = await submitApplication(kos.id, {
       fullName,
       phoneNumber,
       email,
@@ -344,7 +288,7 @@ export const ApplicationPage: React.FC<ApplicationPageProps> = ({
               <div className="flex flex-wrap gap-2.5">
                 <label className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] hover:bg-slate-50 text-xs font-semibold text-[#1E293B] cursor-pointer">
                   <Upload className="w-4 h-4 text-[#6F5E4E]" />
-                  <span>Unggah File / PDF</span>
+                  <span>Unggah Foto / PDF KTP</span>
                   <input
                     type="file"
                     accept="image/*,application/pdf"
@@ -352,15 +296,6 @@ export const ApplicationPage: React.FC<ApplicationPageProps> = ({
                     className="hidden"
                   />
                 </label>
-
-                <button
-                  type="button"
-                  onClick={openCamera}
-                  className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] hover:bg-slate-50 text-xs font-semibold text-[#1E293B]"
-                >
-                  <Camera className="w-4 h-4 text-[#6F5E4E]" />
-                  <span>Ambil Foto Kamera</span>
-                </button>
               </div>
 
               {ktpImageUri && (
@@ -444,49 +379,6 @@ export const ApplicationPage: React.FC<ApplicationPageProps> = ({
           </div>
         </div>
       </div>
-
-      {/* Camera Modal */}
-      {showCameraModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-[#E2E8F0] rounded-2xl w-full max-w-md p-5 shadow-xl space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-[#1E293B]">Ambil Foto KTP</h3>
-              <button
-                type="button"
-                onClick={closeCamera}
-                className="p-1 rounded-lg text-[#64748B] hover:bg-slate-100"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {cameraError ? (
-              <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-                {cameraError}
-              </div>
-            ) : (
-              <>
-                <div className="rounded-xl overflow-hidden bg-black aspect-[4/3]">
-                  <video
-                    ref={videoRef}
-                    autoPlay
-                    playsInline
-                    muted
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <button
-                  type="button"
-                  onClick={capturePhoto}
-                  className="w-full py-3 rounded-xl bg-[#6F5E4E] hover:bg-[#534538] text-white text-sm font-bold"
-                >
-                  Ambil Gambar
-                </button>
-              </>
-            )}
-          </div>
-        </div>
-      )}
     </div>
   );
 };

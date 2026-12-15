@@ -183,8 +183,8 @@ export const OwnerBillingPage: React.FC<OwnerBillingPageProps> = ({ onShowToast 
                     {canVerify && (
                       <button
                         type="button"
-                        onClick={() => {
-                          const res = verifyInvoicePaidByOwner(inv.invoiceId);
+                        onClick={async () => {
+                          const res = await verifyInvoicePaidByOwner(inv.invoiceId);
                           onShowToast(
                             res.message || 'Tagihan dikonfirmasi lunas.',
                             res.ok ? 'success' : 'error'
@@ -232,8 +232,8 @@ export const OwnerBillingPage: React.FC<OwnerBillingPageProps> = ({ onShowToast 
         <CreateBillModal
           kosList={kosList}
           onClose={() => setShowCreateModal(false)}
-          onSubmit={(payload) => {
-            const res = createOwnerInvoice(payload);
+          onSubmit={async (payload) => {
+            const res = await createOwnerInvoice(payload);
             if (res.ok) setShowCreateModal(false);
             onShowToast(
               res.message || 'Tagihan diterbitkan.',

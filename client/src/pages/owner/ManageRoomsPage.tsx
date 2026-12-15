@@ -179,8 +179,8 @@ export const ManageRoomsPage: React.FC<ManageRoomsPageProps> = ({ onShowToast })
           <RoomOccupantEditModal
             unit={editingRoom}
             onClose={() => setEditingRoom(null)}
-            onSave={(isOccupied, tenantName) => {
-              const res = updateRoomOccupant(editingRoom.uuid, isOccupied, tenantName);
+            onSave={async (isOccupied, tenantName) => {
+              const res = await updateRoomOccupant(editingRoom.uuid, isOccupied, tenantName);
               setEditingRoom(null);
               onShowToast(
                 res.message || 'Status kamar diperbarui.',
@@ -369,8 +369,8 @@ export const ManageRoomsPage: React.FC<ManageRoomsPageProps> = ({ onShowToast })
         <OwnerKosFormModal
           initialKos={kosFormTarget === 'new' ? undefined : kosFormTarget}
           onClose={() => setKosFormTarget(null)}
-          onSubmit={(payload) => {
-            const res = addOrUpdateKos(payload);
+          onSubmit={async (payload) => {
+            const res = await addOrUpdateKos(payload);
             if (res.ok) setKosFormTarget(null);
             onShowToast(
               res.message || 'Properti disimpan.',
@@ -399,8 +399,8 @@ export const ManageRoomsPage: React.FC<ManageRoomsPageProps> = ({ onShowToast })
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  const res = deleteKos(deleteTarget.id);
+                onClick={async () => {
+                  const res = await deleteKos(deleteTarget.id);
                   setDeleteTarget(null);
                   onShowToast(res.message || 'Kos dihapus.', res.ok ? 'success' : 'error');
                 }}

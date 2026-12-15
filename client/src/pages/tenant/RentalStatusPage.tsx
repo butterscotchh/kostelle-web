@@ -68,9 +68,9 @@ export const RentalStatusPage: React.FC<RentalStatusPageProps> = ({
     );
   }
 
-  const handleConfirmCancel = () => {
+  const handleConfirmCancel = async () => {
     if (!cancelTarget) return;
-    const res = cancelPendingApplicationByTenant(cancelTarget.id);
+    const res = await cancelPendingApplicationByTenant(cancelTarget.id);
     setCancelTarget(null);
     onShowToast(res.message || 'Pengajuan dibatalkan.', res.ok ? 'success' : 'error');
   };

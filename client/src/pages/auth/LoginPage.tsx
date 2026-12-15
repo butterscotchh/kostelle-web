@@ -34,7 +34,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
   const [resetConfirmPass, setResetConfirmPass] = useState('');
   const [resetError, setResetError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const emailErr = validateEmail(email);
     if (emailErr) {
@@ -47,7 +47,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
       return;
     }
 
-    const res = signInWithRole(email, password, selectedRole);
+    const res = await signInWithRole(email, password, selectedRole);
     if (!res.ok) {
       setFormError(res.message || 'Gagal masuk.');
       return;
@@ -66,7 +66,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
     }
   };
 
-  const handleResetSubmit = (e: React.FormEvent) => {
+  const handleResetSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const emailErr = validateEmail(resetEmail);
     if (emailErr) {
@@ -82,7 +82,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
       setResetError('Konfirmasi kata sandi tidak cocok.');
       return;
     }
-    const res = resetPasswordDirect(resetEmail, resetNewPass);
+    const res = await resetPasswordDirect(resetEmail, resetNewPass);
     if (!res.ok) {
       setResetError(res.message || 'Gagal memperbarui kata sandi.');
       return;

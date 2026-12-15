@@ -57,9 +57,9 @@ export const AccountPage: React.FC<AccountPageProps> = ({
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = async () => {
       if (typeof reader.result === 'string') {
-        const res = updateProfile({ profileImageUri: reader.result });
+        const res = await updateProfile({ profileImageUri: reader.result });
         onShowToast(res.message || 'Foto profil diperbarui.', res.ok ? 'success' : 'error');
       }
     };
@@ -281,8 +281,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
         role="TENANT"
         session={userSession}
         onClose={() => setShowEditModal(false)}
-        onSave={(updates) => {
-          const res = updateProfile(updates);
+        onSave={async (updates) => {
+          const res = await updateProfile(updates);
           onShowToast(res.message || 'Profil disimpan.', res.ok ? 'success' : 'error');
         }}
       />

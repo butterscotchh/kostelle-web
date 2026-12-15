@@ -1,0 +1,32 @@
+[
+  {
+    "id": "INV-202611-A07",
+    "title": "Pengingat tagihan November",
+    "description": "INV-202611-A07 · Rp1.425.000 jatuh tempo 1 Nov 2026",
+    "timestamp": "1 Nov 2026 · 08:00",
+    "type": "BILL",
+    "statusBadge": "Jatuh Tempo",
+    "isPaid": false,
+    "recipientEmail": "nadia.putri@mail.umn.ac.id"
+  },
+  {
+    "id": "NOTIF-202610-NEW",
+    "title": "Tagihan bulan November diterbitkan",
+    "description": "Tagihan INV-202611-A07 siap dibayar melalui BCA VA atau QRIS",
+    "timestamp": "25 Okt 2026 · 08:00",
+    "type": "BILL",
+    "statusBadge": "Belum Bayar",
+    "isPaid": false,
+    "recipientEmail": "nadia.putri@mail.umn.ac.id"
+  },
+  {
+    "id": "INV-202610-A07",
+    "title": "Pembayaran Oktober lunas",
+    "description": "INV-202610-A07 · Rp1.425.000 diterima melalui BCA Virtual Account",
+    "timestamp": "30 Sep 2026 · 14:32",
+    "type": "PAYMENT",
+    "statusBadge": "Lunas",
+    "isPaid": true,
+    "recipientEmail": "nadia.putri@mail.umn.ac.id"
+  }
+]

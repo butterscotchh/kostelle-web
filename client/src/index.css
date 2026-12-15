@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --earthy-brown: #6F5E4E;
+    --earthy-brown-dark: #534538;
+    --earthy-brown-light: #8B7D6B;
+    --warm-sand: #EFEAE4;
+    --warm-surface-variant: #F3EFEA;
+    --muted-green: #10B981;
+    --muted-green-dark: #065F46;
+    --warm-ochre: #B7791F;
+    --warm-ochre-dark: #8A5A12;
+    --terracotta-error: #B91C1C;
+    --surface-warm: #F9FAFB;
+    --card-background: #FFFFFF;
+    --text-primary: #1E293B;
+    --text-secondary: #64748B;
+    --outline-border: #E2E8F0;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F9FAFB;
+    color: #1E293B;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

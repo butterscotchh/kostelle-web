@@ -1,7 +1,17 @@
-import React from 'react';
-import { ArrowRight, Building2, CheckCircle2, MapPin, Search, ShieldCheck } from 'lucide-react';
+import React, { useState } from 'react';
+import {
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  MapPin,
+  Search,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
+import { useKostella } from '../../context/KostellaContext';
 import { AppRoute, UserRole } from '../../types/kostelle';
-import { KostelleLogoMark } from '../../components/SharedWidgets';
+import { KostelleLogoFull, KostelleLogoMark } from '../../components/SharedWidgets';
+import { KosCard } from '../../components/KosCard';
 
 interface LandingPageProps {
   onExploreAsGuest: () => void;
@@ -12,132 +22,354 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   onExploreAsGuest,
   onNavigate,
 }) => {
+  const {
+    kosList,
+    setSearchQuery,
+    setSearchFilters,
+    enterAsGuestTenant,
+    toggleFavorite,
+  } = useKostella();
+
+  const [heroQuery, setHeroQuery] = useState('');
+
   const goLogin = (role: UserRole) => onNavigate({ name: 'login', role });
-  const goRegisterOwner = () => onNavigate({ name: 'register', role: 'OWNER' });
+  const goRegister = (role: UserRole) => onNavigate({ name: 'register', role });
+
+  const handleHeroSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSearchQuery(heroQuery);
+    onExploreAsGuest();
+  };
+
+  const handleQuickFilter = (type: string, underBudget = false) => {
+    setSearchFilters((prev) => ({
+      ...prev,
+      selectedType: type,
+      underBudget15: underBudget,
+    }));
+    onExploreAsGuest();
+  };
+
+  const handleSelectFeaturedKos = (kosId: number) => {
+    enterAsGuestTenant();
+    onNavigate({ name: 'detail', kosId });
+  };
+
+  const featuredKos = kosList.slice(0, 4);
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] flex flex-col">
-      <header className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <KostelleLogoMark size={36} />
-          <span className="text-xl font-extrabold tracking-tight text-[#1E293B]">
-            Kostelle
-          </span>
-        </div>
-        <button
-          type="button"
-          onClick={() => goLogin('TENANT')}
-          className="px-4 py-2 rounded-xl border border-[#E2E8F0] bg-white hover:bg-slate-50 text-sm font-semibold text-[#1E293B] transition-colors whitespace-nowrap"
-        >
-          Masuk di sini
-        </button>
-      </header>
-
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div className="lg:col-span-6 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#EFEAE4] text-[#534538] text-xs font-bold">
-            <MapPin className="w-3.5 h-3.5" />
-            <span>Area Sleman &amp; Sekitar Kampus UGM</span>
+    <div className="min-h-screen bg-[#F8F9FA] flex flex-col text-[#111827]">
+      {/* Storefront Header */}
+      <header className="sticky top-0 z-40 bg-white border-b border-[#E5E7EB]">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <KostelleLogoMark size={36} />
+            <span className="font-display text-[21px] font-extrabold tracking-tight text-[#4B3F35]">
+              Kostelle
+            </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1E293B] tracking-tight leading-[1.15]">
-            Cari kos nyaman, ajukan sewa, dan kelola tagihan dalam satu aplikasi.
-          </h1>
-
-          <p className="text-base text-[#64748B] leading-relaxed max-w-xl">
-            Kostelle menghubungkan pencari kos dengan pemilik properti secara transparan—lengkap
-            dengan rincian biaya bulanan, jarak GPS real-time, kontrak digital, serta pembayaran
-            BCA Virtual Account dan QRIS.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-3 pt-2">
+          <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-[#4B5563]">
             <button
               type="button"
               onClick={onExploreAsGuest}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#6F5E4E] hover:bg-[#534538] text-white text-sm font-bold shadow-sm transition-colors whitespace-nowrap"
+              className="hover:text-[#111827] transition-colors whitespace-nowrap"
             >
-              <Search className="w-4 h-4" />
-              <span>Cari Kos Sekarang</span>
-              <ArrowRight className="w-4 h-4" />
+              Katalog Kos
             </button>
-
             <button
               type="button"
-              onClick={goRegisterOwner}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-[#6F5E4E] bg-white hover:bg-[#EFEAE4]/50 text-[#534538] text-sm font-bold transition-colors whitespace-nowrap"
+              onClick={() => goRegister('OWNER')}
+              className="hover:text-[#111827] transition-colors whitespace-nowrap"
             >
-              <Building2 className="w-4 h-4" />
-              <span>Daftar sebagai Pemilik Kos</span>
+              Daftarkan Properti
+            </button>
+            <button
+              type="button"
+              onClick={() => goLogin('OWNER')}
+              className="hover:text-[#111827] transition-colors whitespace-nowrap"
+            >
+              Portal Pemilik
+            </button>
+          </nav>
+
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => goLogin('TENANT')}
+              className="px-4 py-2 rounded-lg border border-[#D1D5DB] bg-white hover:bg-[#F9FAFB] text-sm font-semibold text-[#111827] transition-colors whitespace-nowrap"
+            >
+              Masuk
+            </button>
+            <button
+              type="button"
+              onClick={() => goRegister('TENANT')}
+              className="px-4 py-2 rounded-lg bg-[#4B3F35] hover:bg-[#3A3028] text-white text-sm font-semibold transition-colors whitespace-nowrap"
+            >
+              Daftar Gratis
             </button>
           </div>
+        </div>
+      </header>
 
-          <div className="pt-4 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-medium text-[#64748B]">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" />
-              <span>Biaya listrik, air &amp; laundry transparan</span>
+      {/* Hero Storefront Section */}
+      <section className="bg-white border-b border-[#E5E7EB]">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-6">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#047857]">
+              <MapPin className="w-4 h-4 text-[#10B981]" />
+              <span>Area Sleman, Pogung &amp; Sekitar Kampus UGM</span>
             </div>
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#6F5E4E] shrink-0" />
-              <span>Verifikasi pengajuan &amp; KTP digital</span>
+
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[#111827] tracking-tight leading-[1.12]">
+              Cari kos terverifikasi dekat kampus, ajukan sewa &amp; bayar dalam satu tempat.
+            </h1>
+
+            <p className="text-base text-[#4B5563] leading-relaxed max-w-2xl">
+              Bandingkan harga kamar, fasilitas lengkap, estimasi biaya listrik-air-laundry, hingga
+              jarak akurat ke UGM sebelum mengajukan sewa secara online.
+            </p>
+
+            {/* Tokopedia / Mamikos Style Search Input */}
+            <form
+              onSubmit={handleHeroSearch}
+              className="flex flex-col sm:flex-row gap-2.5 max-w-2xl bg-[#F8F9FA] p-2 rounded-xl border border-[#E5E7EB]"
+            >
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 text-[#6B7280] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={heroQuery}
+                  onChange={(e) => setHeroQuery(e.target.value)}
+                  placeholder="Cari nama kos, area Pogung, Sendowo, atau tipe kamar..."
+                  className="w-full h-11 pl-10 pr-4 rounded-lg bg-white border border-[#E5E7EB] text-sm text-[#111827] placeholder:text-[#6B7280] focus:outline-none focus:border-[#4B3F35]"
+                />
+              </div>
+              <button
+                type="submit"
+                className="h-11 px-6 rounded-lg bg-[#10B981] hover:bg-[#059669] text-white text-sm font-bold transition-colors whitespace-nowrap flex items-center justify-center gap-2 shrink-0"
+              >
+                <span>Cari Kos</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </form>
+
+            {/* Quick Category Triggers */}
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="text-[#6B7280] font-medium mr-1">Pencarian populer:</span>
+              <button
+                type="button"
+                onClick={() => handleQuickFilter('Putri')}
+                className="px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white hover:border-[#4B3F35] text-[#111827] font-semibold transition-colors"
+              >
+                Kos Putri
+              </button>
+              <button
+                type="button"
+                onClick={() => handleQuickFilter('Putra')}
+                className="px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white hover:border-[#4B3F35] text-[#111827] font-semibold transition-colors"
+              >
+                Kos Putra
+              </button>
+              <button
+                type="button"
+                onClick={() => handleQuickFilter('Campur')}
+                className="px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white hover:border-[#4B3F35] text-[#111827] font-semibold transition-colors"
+              >
+                Kos Campur
+              </button>
+              <button
+                type="button"
+                onClick={() => handleQuickFilter('Semua', true)}
+                className="px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white hover:border-[#4B3F35] text-[#111827] font-semibold transition-colors"
+              >
+                Budget ≤ Rp1,5 Jt
+              </button>
             </div>
-            <div className="flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-[#B7791F] shrink-0" />
-              <span>Jarak akurat dari lokasi Anda</span>
+          </div>
+
+          {/* Right Storefront Visual Collage */}
+          <div className="lg:col-span-5">
+            <div className="grid grid-cols-2 gap-4 items-stretch">
+              <div className="bg-[#F8F9FA] border border-[#E5E7EB] rounded-2xl p-5 flex flex-col justify-between gap-4">
+                <KostelleLogoFull size={76} />
+                <div>
+                  <p className="font-display text-sm font-bold text-[#111827]">
+                    Marketplace Kos Transparan
+                  </p>
+                  <p className="text-xs text-[#6B7280] mt-1 leading-relaxed">
+                    Semua rincian kamar, tagihan bulanan, &amp; bukti bayar tercatat rapi.
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-white border border-[#E5E7EB] rounded-2xl overflow-hidden shadow-xs flex flex-col">
+                <img
+                  src="/images/kos1.jpg"
+                  alt="Kos Cemara Residence"
+                  referrerPolicy="no-referrer"
+                  className="w-full aspect-[4/3] object-cover"
+                />
+                <div className="p-3.5">
+                  <p className="text-[11px] font-semibold text-[#047857]">Siap Huni · Putri</p>
+                  <p className="font-display text-sm font-bold text-[#111827] mt-0.5 truncate">
+                    Kos Cemara Residence
+                  </p>
+                  <p className="font-display text-sm font-extrabold text-[#4B3F35] mt-1 tabular-nums">
+                    Rp1.200.000 <span className="text-xs font-normal text-[#6B7280]">/bln</span>
+                  </p>
+                </div>
+              </div>
+
+              <div className="col-span-2 bg-[#4B3F35] text-white rounded-2xl p-5 flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs font-semibold text-[#A7F3D0]">
+                    BCA Virtual Account &amp; QRIS
+                  </p>
+                  <p className="font-display text-base font-bold mt-1">
+                    Pembayaran sewa bulanan otomatis terhubung ke tagihan pemilik.
+                  </p>
+                </div>
+                <ShieldCheck className="w-8 h-8 text-[#10B981] shrink-0" />
+              </div>
             </div>
           </div>
         </div>
+      </section>
 
-        <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-          <div className="space-y-4">
-            <div className="bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden shadow-sm">
-              <img
-                src="/images/kos1.jpg"
-                alt="Kos Cemara Residence"
-                className="w-full aspect-[4/3] object-cover"
+      {/* Catalog Preview Grid (Tokopedia/Mamikos Product Row) */}
+      <section className="max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 className="font-display text-2xl font-extrabold text-[#111827] tracking-tight">
+              Rekomendasi Kos Populer
+            </h2>
+            <p className="text-sm text-[#6B7280] mt-1">
+              Pilihan kamar terverifikasi dengan rincian biaya bulanan lengkap
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onExploreAsGuest}
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#047857] hover:text-[#065F46] whitespace-nowrap"
+          >
+            <span>Lihat Semua Katalog ({kosList.length})</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        {featuredKos.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {featuredKos.map((kos) => (
+              <KosCard
+                key={kos.id}
+                kos={kos}
+                hasLiveGps={false}
+                onSelect={handleSelectFeaturedKos}
+                onToggleFavorite={toggleFavorite}
               />
-              <div className="p-3.5">
-                <p className="text-sm font-bold text-[#1E293B]">Kos Cemara Residence</p>
-                <p className="text-xs text-[#64748B] mt-0.5">Putri · 800 m ke UGM</p>
-                <p className="text-sm font-extrabold text-[#6F5E4E] mt-2 tabular-nums">
-                  Rp1.200.000 /bulan
-                </p>
-              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[1, 2, 3, 4].map((idx) => (
+              <div
+                key={idx}
+                className="h-72 rounded-xl border border-[#E5E7EB] bg-white animate-pulse"
+              />
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Value Pillars + Owner Partnership */}
+      <section className="max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+        <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div className="space-y-2">
+              <CheckCircle2 className="w-5 h-5 text-[#10B981]" />
+              <h3 className="font-display text-sm font-bold text-[#111827]">
+                Biaya Transparan
+              </h3>
+              <p className="text-xs text-[#6B7280] leading-relaxed">
+                Estimasi listrik, air, dan laundry terlihat jelas sebelum pengajuan sewa dikirim.
+              </p>
             </div>
-            <div className="bg-[#EFEAE4] border border-[#E2E8F0] rounded-2xl p-4">
-              <p className="text-xs font-semibold text-[#534538]">Portal Pemilik Kos</p>
-              <p className="text-sm font-bold text-[#1E293B] mt-1">
-                Pantau okupansi kamar &amp; tagihan bulanan otomatis
+            <div className="space-y-2">
+              <Sparkles className="w-5 h-5 text-[#4B3F35]" />
+              <h3 className="font-display text-sm font-bold text-[#111827]">
+                Pengajuan Online
+              </h3>
+              <p className="text-xs text-[#6B7280] leading-relaxed">
+                Unggah identitas KTP, pilih durasi sewa, dan pantau status persetujuan pemilik.
+              </p>
+            </div>
+            <div className="space-y-2">
+              <Building2 className="w-5 h-5 text-[#10B981]" />
+              <h3 className="font-display text-sm font-bold text-[#111827]">
+                Portal Pemilik Kos
+              </h3>
+              <p className="text-xs text-[#6B7280] leading-relaxed">
+                Kelola unit kamar, terima pengajuan penyewa, dan verifikasi pembayaran QRIS/VA.
               </p>
             </div>
           </div>
 
-          <div className="space-y-4 pt-6">
-            <div className="bg-white border border-[#E2E8F0] rounded-2xl p-4 shadow-sm">
-              <p className="text-xs font-semibold text-[#64748B]">Pembayaran Praktis</p>
-              <p className="text-sm font-bold text-[#1E293B] mt-1">
-                BCA Virtual Account &amp; QRIS Instan
-              </p>
-              <p className="text-xs text-[#10B981] font-semibold mt-2">
-                Terhubung langsung ke status tagihan
+          <div className="lg:col-span-5 lg:border-l lg:border-[#E5E7EB] lg:pl-8 flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-start justify-between gap-4">
+            <div>
+              <h3 className="font-display text-lg font-extrabold text-[#111827]">
+                Punya Properti Kos di Sleman?
+              </h3>
+              <p className="text-xs text-[#6B7280] mt-1 leading-relaxed">
+                Pasarkan kamar kosong dan kelola tagihan penghuni dari satu dasbor web.
               </p>
             </div>
-            <div className="bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden shadow-sm">
-              <img
-                src="/images/kos3.jpeg"
-                alt="Kos Melati Eksklusif"
-                className="w-full aspect-[4/3] object-cover"
-              />
-              <div className="p-3.5">
-                <p className="text-sm font-bold text-[#1E293B]">Kos Melati Eksklusif</p>
-                <p className="text-xs text-[#64748B] mt-0.5">Putri · 650 m ke UGM</p>
-                <p className="text-sm font-extrabold text-[#6F5E4E] mt-2 tabular-nums">
-                  Rp1.450.000 /bulan
-                </p>
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={() => goRegister('OWNER')}
+              className="px-5 py-2.5 rounded-lg bg-[#4B3F35] hover:bg-[#3A3028] text-white text-sm font-semibold transition-colors whitespace-nowrap"
+            >
+              Daftar Mitra Pemilik Kos
+            </button>
           </div>
         </div>
-      </main>
+      </section>
+
+      {/* Web Footer */}
+      <footer className="mt-auto bg-white border-t border-[#E5E7EB]">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <KostelleLogoMark size={30} />
+            <span className="font-display text-base font-bold text-[#4B3F35]">Kostelle</span>
+            <span className="text-xs text-[#6B7280]">
+              · Marketplace Kos &amp; Manajemen Sewa
+            </span>
+          </div>
+          <div className="flex items-center gap-5 text-xs font-semibold text-[#6B7280]">
+            <button
+              type="button"
+              onClick={onExploreAsGuest}
+              className="hover:text-[#111827] transition-colors"
+            >
+              Cari Kos
+            </button>
+            <button
+              type="button"
+              onClick={() => goLogin('TENANT')}
+              className="hover:text-[#111827] transition-colors"
+            >
+              Masuk Penyewa
+            </button>
+            <button
+              type="button"
+              onClick={() => goLogin('OWNER')}
+              className="hover:text-[#111827] transition-colors"
+            >
+              Masuk Pemilik
+            </button>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };

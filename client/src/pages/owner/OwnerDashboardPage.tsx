@@ -39,13 +39,11 @@ export const OwnerDashboardPage: React.FC<OwnerDashboardPageProps> = ({
 
   const [previewKtpUri, setPreviewKtpUri] = useState<string | null>(null);
 
-  const activeRooms = useMemo(
-    () => roomUnits.filter((r) => !r.isDeleted),
-    [roomUnits]
-  );
+  const activeRooms = useMemo(() => roomUnits.filter((r) => !r.isDeleted), [roomUnits]);
   const totalRooms = activeRooms.length;
   const occupiedRooms = activeRooms.filter((r) => r.isOccupied).length;
   const availableRooms = Math.max(0, totalRooms - occupiedRooms);
+  const occupancyPct = totalRooms > 0 ? Math.round((occupiedRooms / totalRooms) * 100) : 0;
 
   const verifiedRevenue = useMemo(
     () =>
@@ -65,7 +63,6 @@ export const OwnerDashboardPage: React.FC<OwnerDashboardPageProps> = ({
     [invoices]
   );
 
-  // 4-month cashflow aggregation from Lunas invoices
   const monthlyCashflow = useMemo(() => {
     const now = new Date();
     const maxEpoch = invoices.reduce(
@@ -116,256 +113,272 @@ export const OwnerDashboardPage: React.FC<OwnerDashboardPageProps> = ({
   ).length;
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-7">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E7EB] pb-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#1E293B] tracking-tight">
-            Beranda Mitra
+          <h1 className="font-display text-2xl font-extrabold text-[#111827] tracking-tight">
+            Ringkasan Properti &amp; Sewa
           </h1>
-          <p className="text-sm text-[#64748B] mt-0.5">
-            Ringkasan pemasukan, okupansi {kosList.length} properti, dan pengajuan masuk
+          <p className="text-sm text-[#6B7280] mt-0.5">
+            Pantau pemasukan, tingkat okupansi {kosList.length} properti, dan pengajuan masuk
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={() => onNavigate({ name: 'ownerManageRooms' })}
-            className="px-4 py-2 rounded-xl border border-[#E2E8F0] bg-white hover:bg-slate-50 text-xs font-bold text-[#1E293B]"
+            className="px-4 py-2 rounded-lg border border-[#D1D5DB] bg-white hover:bg-[#F9FAFB] text-xs font-bold text-[#111827]"
           >
             Kelola Kamar
           </button>
           <button
             type="button"
             onClick={() => onNavigate({ name: 'ownerBilling' })}
-            className="px-4 py-2 rounded-xl bg-[#6F5E4E] hover:bg-[#534538] text-white text-xs font-bold"
+            className="px-4 py-2 rounded-lg bg-[#4B3F35] hover:bg-[#3A3028] text-white text-xs font-bold"
           >
             Tagihan Penghuni
           </button>
         </div>
       </div>
 
-      {/* Revenue + Room Counters */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-6 bg-[#6F5E4E] text-white rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#EFEAE4] uppercase tracking-wider">
-              Pemasukan Terverifikasi (Lunas)
-            </span>
-            <TrendingUp className="w-5 h-5 text-[#EFEAE4]" />
+      {/* 4-Column SaaS KPI Strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="bg-[#4B3F35] text-white rounded-xl p-5 flex flex-col justify-between gap-3">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#D1D5DB]">
+            <span>Pemasukan Lunas</span>
+            <TrendingUp className="w-4 h-4 text-[#10B981]" />
           </div>
           <div>
-            <p className="text-3xl font-extrabold tabular-nums">
+            <p className="font-display text-2xl font-extrabold tabular-nums">
               {formatRupiah(verifiedRevenue)}
             </p>
-            <p className="text-xs text-[#EFEAE4] mt-1 tabular-nums">
-              Menunggu pembayaran / verifikasi: {formatRupiah(pendingRevenue)}
+            <p className="text-[11px] text-[#D1D5DB] mt-1 tabular-nums">
+              Tertunda: {formatRupiah(pendingRevenue)}
             </p>
           </div>
         </div>
 
-        <div className="lg:col-span-6 grid grid-cols-3 gap-3 sm:gap-4">
-          <div className="bg-white border border-[#E2E8F0] rounded-2xl p-4 flex flex-col justify-between">
-            <Building2 className="w-5 h-5 text-[#6F5E4E]" />
-            <div className="mt-3">
-              <p className="text-2xl font-extrabold text-[#1E293B] tabular-nums">
-                {totalRooms}
-              </p>
-              <p className="text-xs font-semibold text-[#64748B]">Total Kamar</p>
-            </div>
+        <div className="bg-white border border-[#E5E7EB] rounded-xl p-5 flex flex-col justify-between gap-3">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#6B7280]">
+            <span>Okupansi Unit</span>
+            <Users className="w-4 h-4 text-[#10B981]" />
           </div>
-
-          <div className="bg-white border border-[#E2E8F0] rounded-2xl p-4 flex flex-col justify-between">
-            <Users className="w-5 h-5 text-[#10B981]" />
-            <div className="mt-3">
-              <p className="text-2xl font-extrabold text-[#065F46] tabular-nums">
-                {occupiedRooms}
-              </p>
-              <p className="text-xs font-semibold text-[#64748B]">Terisi</p>
-            </div>
+          <div>
+            <p className="font-display text-2xl font-extrabold text-[#111827] tabular-nums">
+              {occupancyPct}%{' '}
+              <span className="text-sm font-semibold text-[#6B7280]">
+                ({occupiedRooms}/{totalRooms})
+              </span>
+            </p>
+            <p className="text-[11px] text-[#047857] font-semibold mt-1 tabular-nums">
+              {availableRooms} kamar siap huni
+            </p>
           </div>
+        </div>
 
-          <div className="bg-white border border-[#E2E8F0] rounded-2xl p-4 flex flex-col justify-between">
-            <Clock className="w-5 h-5 text-[#B7791F]" />
-            <div className="mt-3">
-              <p className="text-2xl font-extrabold text-[#B7791F] tabular-nums">
-                {availableRooms}
-              </p>
-              <p className="text-xs font-semibold text-[#64748B]">Tersedia</p>
-            </div>
+        <div className="bg-white border border-[#E5E7EB] rounded-xl p-5 flex flex-col justify-between gap-3">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#6B7280]">
+            <span>Total Properti</span>
+            <Building2 className="w-4 h-4 text-[#4B3F35]" />
+          </div>
+          <div>
+            <p className="font-display text-2xl font-extrabold text-[#111827] tabular-nums">
+              {kosList.length} Kos
+            </p>
+            <p className="text-[11px] text-[#6B7280] mt-1 tabular-nums">
+              {totalRooms} total unit kamar aktif
+            </p>
+          </div>
+        </div>
+
+        <div className="bg-white border border-[#E5E7EB] rounded-xl p-5 flex flex-col justify-between gap-3">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#6B7280]">
+            <span>Menunggu ACC</span>
+            <Clock className="w-4 h-4 text-[#B45309]" />
+          </div>
+          <div>
+            <p className="font-display text-2xl font-extrabold text-[#B45309] tabular-nums">
+              {pendingAppCount}
+            </p>
+            <p className="text-[11px] text-[#6B7280] mt-1">
+              {pendingAppCount > 0 ? 'Perlu persetujuan Anda' : 'Semua pengajuan selesai'}
+            </p>
           </div>
         </div>
       </div>
 
-      {/* 4-Month Cashflow Chart */}
-      <section className="bg-white border border-[#E2E8F0] rounded-2xl p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-          <div>
-            <h2 className="text-base font-bold text-[#1E293B]">
-              Ringkasan Pemasukan 4 Bulan
-            </h2>
-            <p className="text-xs text-[#64748B]">
-              Berdasarkan tagihan berstatus Lunas setiap bulan
-            </p>
-          </div>
-          <span className="text-xs font-semibold text-[#6F5E4E] tabular-nums">
-            Total Lunas: {formatRupiah(verifiedRevenue)}
-          </span>
-        </div>
-
-        <div className="grid grid-cols-4 gap-4 items-end h-44 pt-6 px-2">
-          {monthlyCashflow.map((item) => (
-            <div key={item.label} className="flex flex-col items-center h-full justify-end gap-2">
-              <span className="text-[11px] font-bold text-[#1E293B] tabular-nums text-center">
-                {item.total > 0 ? formatRupiah(item.total) : 'Rp0'}
-              </span>
-              <div className="w-full max-w-[64px] flex-1 flex items-end">
-                <div
-                  style={{ height: `${item.heightPct}%` }}
-                  className={`w-full rounded-t-xl transition-all ${
-                    item.total > 0 ? 'bg-[#6F5E4E]' : 'bg-[#EFEAE4]'
-                  }`}
-                />
-              </div>
-              <span className="text-xs font-bold text-[#64748B]">{item.label}</span>
+      {/* Main Workspace Split: Cashflow Left + Incoming Applications Right */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        {/* Cashflow Chart */}
+        <section className="lg:col-span-5 bg-white border border-[#E5E7EB] rounded-xl p-6 space-y-5">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <h2 className="font-display text-base font-bold text-[#111827]">
+                Arus Kas 4 Bulan Terakhir
+              </h2>
+              <p className="text-xs text-[#6B7280] mt-0.5">
+                Berdasarkan tagihan berstatus Lunas
+              </p>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Incoming Rental Applications */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-base font-bold text-[#1E293B]">
-              Pengajuan Sewa Masuk
-            </h2>
-            <p className="text-xs text-[#64748B]">
-              {pendingAppCount > 0
-                ? `${pendingAppCount} pengajuan menunggu persetujuan Anda`
-                : 'Semua pengajuan telah diproses'}
-            </p>
+            <span className="font-display text-xs font-bold text-[#047857] tabular-nums">
+              {formatRupiah(verifiedRevenue)}
+            </span>
           </div>
-        </div>
 
-        {sortedApplications.length === 0 ? (
-          <div className="bg-white border border-[#E2E8F0] rounded-2xl p-8 text-center text-sm text-[#64748B]">
-            Belum ada pengajuan sewa masuk.
+          <div className="grid grid-cols-4 gap-3 items-end h-52 pt-6 px-1 border-b border-[#E5E7EB] pb-4">
+            {monthlyCashflow.map((item) => (
+              <div key={item.label} className="flex flex-col items-center h-full justify-end gap-2">
+                <span className="text-[11px] font-bold text-[#111827] tabular-nums text-center">
+                  {item.total > 0 ? formatRupiah(item.total) : 'Rp0'}
+                </span>
+                <div className="w-full max-w-[52px] flex-1 flex items-end">
+                  <div
+                    style={{ height: `${item.heightPct}%` }}
+                    className={`w-full rounded-t-lg transition-all ${
+                      item.total > 0 ? 'bg-[#10B981]' : 'bg-[#F3F4F6]'
+                    }`}
+                  />
+                </div>
+                <span className="text-xs font-semibold text-[#6B7280]">{item.label}</span>
+              </div>
+            ))}
           </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {sortedApplications.map((app) => {
-              const isPending = isPendingApplicationStatus(app.status);
-              return (
-                <div
-                  key={app.id}
-                  className="bg-white border border-[#E2E8F0] rounded-2xl p-5 space-y-3 flex flex-col justify-between"
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-start justify-between gap-2">
+        </section>
+
+        {/* Incoming Rental Applications Queue */}
+        <section className="lg:col-span-7 space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="font-display text-base font-bold text-[#111827]">
+                Pengajuan Sewa Masuk
+              </h2>
+              <p className="text-xs text-[#6B7280]">
+                Tinjau lampiran KTP dan setujui pengajuan untuk menerbitkan tagihan otomatis
+              </p>
+            </div>
+          </div>
+
+          {sortedApplications.length === 0 ? (
+            <div className="bg-white border border-[#E5E7EB] rounded-xl p-10 text-center text-sm text-[#6B7280]">
+              Belum ada pengajuan sewa masuk.
+            </div>
+          ) : (
+            <div className="bg-white border border-[#E5E7EB] rounded-xl divide-y divide-[#E5E7EB]">
+              {sortedApplications.map((app) => {
+                const isPending = isPendingApplicationStatus(app.status);
+                return (
+                  <div key={app.id} className="p-5 space-y-3">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <span className="text-xs font-bold text-[#64748B] tabular-nums">
-                          {app.id}
-                        </span>
-                        <h3 className="text-base font-extrabold text-[#1E293B]">
+                        <div className="flex items-center gap-2.5">
+                          <span className="font-mono-code text-xs font-semibold text-[#6B7280]">
+                            {app.id}
+                          </span>
+                          <StatusBadge status={app.status} />
+                        </div>
+                        <h3 className="font-display text-base font-extrabold text-[#111827] mt-1">
                           {app.fullName}
                         </h3>
-                        <p className="text-xs text-[#64748B]">
+                        <p className="text-xs text-[#6B7280]">
                           {app.phoneNumber} · {app.email}
                         </p>
                       </div>
-                      <StatusBadge status={app.status} />
+
+                      <div className="text-left sm:text-right">
+                        <p className="text-xs font-bold text-[#111827]">
+                          {app.kosName} · Kamar {app.roomNumber}
+                        </p>
+                        <p className="text-xs text-[#6B7280] mt-0.5 tabular-nums">
+                          Mulai {app.startDate} · {app.rentalDuration}
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-[#F9FAFB] border border-[#E2E8F0] text-xs space-y-1">
-                      <p className="font-bold text-[#1E293B]">
-                        {app.kosName} · Kamar {app.roomNumber}
+                    {app.notes && (
+                      <p className="text-xs text-[#4B5563] bg-[#F8F9FA] px-3 py-2 rounded-lg border border-[#E5E7EB] italic">
+                        &ldquo;{app.notes}&rdquo;
                       </p>
-                      <p className="text-[#64748B]">
-                        Mulai {app.startDate} · Durasi {app.rentalDuration}
-                      </p>
-                      {app.notes && (
-                        <p className="text-[#64748B] italic">Catatan: &ldquo;{app.notes}&rdquo;</p>
+                    )}
+
+                    <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
+                      {app.ktpImageUri ? (
+                        <button
+                          type="button"
+                          onClick={() => setPreviewKtpUri(app.ktpImageUri)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E7EB] hover:bg-[#F9FAFB] text-xs font-semibold text-[#111827]"
+                        >
+                          <Eye className="w-3.5 h-3.5 text-[#4B3F35]" />
+                          <span>Lihat KTP</span>
+                        </button>
+                      ) : (
+                        <span className="text-xs text-[#6B7280]">Tanpa lampiran KTP</span>
+                      )}
+
+                      {isPending && (
+                        <div className="flex items-center gap-2 ml-auto">
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              const res = await rejectApplication(app.id);
+                              onShowToast(
+                                res.message || 'Pengajuan ditolak.',
+                                res.ok ? 'info' : 'error'
+                              );
+                            }}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#FECACA] text-[#B91C1C] hover:bg-[#FEF2F2] text-xs font-bold"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                            <span>Tolak</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              const res = await approveApplication(app.id);
+                              onShowToast(
+                                res.message || 'Pengajuan disetujui.',
+                                res.ok ? 'success' : 'error'
+                              );
+                            }}
+                            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-[#10B981] hover:bg-[#059669] text-white text-xs font-bold"
+                          >
+                            <Check className="w-3.5 h-3.5" />
+                            <span>ACC &amp; Tagih</span>
+                          </button>
+                        </div>
                       )}
                     </div>
                   </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      </div>
 
-                  <div className="pt-2 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
-                    {app.ktpImageUri ? (
-                      <button
-                        type="button"
-                        onClick={() => setPreviewKtpUri(app.ktpImageUri)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E2E8F0] hover:bg-slate-50 text-xs font-semibold text-[#1E293B]"
-                      >
-                        <Eye className="w-3.5 h-3.5 text-[#6F5E4E]" />
-                        <span>Lihat KTP</span>
-                      </button>
-                    ) : (
-                      <span className="text-xs text-[#64748B]">Tanpa lampiran KTP</span>
-                    )}
-
-                    {isPending && (
-                      <div className="flex items-center gap-2 ml-auto">
-                        <button
-                          type="button"
-                          onClick={async () => {
-                            const res = await rejectApplication(app.id);
-                            onShowToast(
-                              res.message || 'Pengajuan ditolak.',
-                              res.ok ? 'info' : 'error'
-                            );
-                          }}
-                          className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 text-xs font-bold"
-                        >
-                          <X className="w-3.5 h-3.5" />
-                          <span>Tolak</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={async () => {
-                            const res = await approveApplication(app.id);
-                            onShowToast(
-                              res.message || 'Pengajuan disetujui.',
-                              res.ok ? 'success' : 'error'
-                            );
-                          }}
-                          className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#6F5E4E] hover:bg-[#534538] text-white text-xs font-bold"
-                        >
-                          <Check className="w-3.5 h-3.5" />
-                          <span>ACC &amp; Tagih</span>
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </section>
-
-      {/* KTP Preview Modal */}
       {previewKtpUri && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-[#E2E8F0] rounded-2xl w-full max-w-lg p-5 shadow-xl space-y-4">
+        <div className="fixed inset-0 z-50 bg-[#111827]/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white border border-[#E5E7EB] rounded-2xl w-full max-w-lg p-5 shadow-xl space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-[#1E293B]">Lampiran KTP Calon Penghuni</h3>
+              <h3 className="font-display text-base font-bold text-[#111827]">
+                Lampiran KTP Calon Penghuni
+              </h3>
               <button
                 type="button"
                 onClick={() => setPreviewKtpUri(null)}
-                className="p-1.5 rounded-lg text-[#64748B] hover:bg-slate-100"
+                className="p-1.5 rounded-lg text-[#6B7280] hover:bg-[#F3F4F6]"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
             {isPdfFile(previewKtpUri) ? (
-              <div className="p-6 rounded-xl bg-[#F9FAFB] border border-[#E2E8F0] text-center space-y-3">
-                <FileText className="w-10 h-10 text-red-700 mx-auto" />
-                <p className="text-sm font-bold text-[#1E293B]">Dokumen PDF KTP</p>
+              <div className="p-6 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB] text-center space-y-3">
+                <FileText className="w-10 h-10 text-[#B91C1C] mx-auto" />
+                <p className="font-display text-sm font-bold text-[#111827]">Dokumen PDF KTP</p>
                 <a
                   href={previewKtpUri}
                   download="ktp-calon-penghuni.pdf"
-                  className="inline-block px-4 py-2 rounded-xl bg-[#6F5E4E] text-white text-xs font-bold"
+                  className="inline-block px-4 py-2 rounded-lg bg-[#4B3F35] text-white text-xs font-bold"
                 >
                   Unduh PDF
                 </a>
@@ -374,7 +387,7 @@ export const OwnerDashboardPage: React.FC<OwnerDashboardPageProps> = ({
               <img
                 src={previewKtpUri}
                 alt="Lampiran KTP"
-                className="w-full max-h-96 object-contain rounded-xl border border-[#E2E8F0] bg-[#F9FAFB]"
+                className="w-full max-h-96 object-contain rounded-xl border border-[#E5E7EB] bg-[#F8F9FA]"
               />
             )}
           </div>

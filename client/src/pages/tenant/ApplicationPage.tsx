@@ -54,14 +54,16 @@ export const ApplicationPage: React.FC<ApplicationPageProps> = ({
 
   if (!kos) {
     return (
-      <div className="max-w-3xl mx-auto px-4 py-12 text-center">
-        <p className="text-base font-bold text-[#1E293B]">Properti kos tidak ditemukan.</p>
+      <div className="max-w-4xl mx-auto px-4 py-12 text-center">
+        <p className="font-display text-lg font-bold text-[#111827]">
+          Properti kos tidak ditemukan.
+        </p>
         <button
           type="button"
           onClick={() => onNavigate({ name: 'search' })}
-          className="mt-4 px-5 py-2.5 rounded-xl bg-[#6F5E4E] text-white text-sm font-semibold"
+          className="mt-4 px-5 py-2.5 rounded-lg bg-[#4B3F35] text-white text-sm font-semibold"
         >
-          Kembali ke Pencarian
+          Kembali ke Katalog
         </button>
       </div>
     );
@@ -120,34 +122,32 @@ export const ApplicationPage: React.FC<ApplicationPageProps> = ({
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 pb-24 md:pb-12">
+    <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-12">
       <TenantBreadcrumb
         stepLabel="Formulir Pengajuan Sewa"
         onBack={() => onNavigate({ name: 'detail', kosId: kos.id })}
       />
 
-      {/* 3-Step Indicator */}
-      <div className="grid grid-cols-3 gap-2 mb-6 bg-white border border-[#E2E8F0] rounded-2xl p-3">
+      {/* Step Bar */}
+      <div className="grid grid-cols-3 gap-2 mb-6 bg-white border border-[#E5E7EB] rounded-xl p-3.5">
         {[
           { num: 1, label: 'Data Penyewa' },
-          { num: 2, label: 'Durasi & Masuk' },
-          { num: 3, label: 'KTP & Kirim' },
+          { num: 2, label: 'Durasi & Tanggal Masuk' },
+          { num: 3, label: 'Lampiran KTP & Kirim' },
         ].map((step) => (
-          <div key={step.num} className="flex items-center gap-2 justify-center">
-            <span className="w-6 h-6 rounded-full bg-[#6F5E4E] text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
+          <div key={step.num} className="flex items-center gap-2.5 justify-center">
+            <span className="w-6 h-6 rounded-full bg-[#4B3F35] text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
               {step.num}
             </span>
-            <span className="text-xs font-semibold text-[#1E293B] truncate">
-              {step.label}
-            </span>
+            <span className="text-xs font-semibold text-[#111827] truncate">{step.label}</span>
           </div>
         ))}
       </div>
 
       {hasPendingApplicationForCurrentUser && (
-        <div className="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-start gap-2.5 text-sm text-amber-900">
-            <AlertCircle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+        <div className="mb-6 p-4 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-start gap-2.5 text-sm text-[#92400E]">
+            <AlertCircle className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" />
             <div>
               <p className="font-bold">Pengajuan Aktif Masih Pending</p>
               <p className="text-xs mt-0.5">
@@ -159,30 +159,31 @@ export const ApplicationPage: React.FC<ApplicationPageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate({ name: 'rentalStatus' })}
-            className="px-4 py-2 rounded-xl bg-amber-800 text-white text-xs font-bold whitespace-nowrap"
+            className="px-4 py-2 rounded-lg bg-[#92400E] text-white text-xs font-bold whitespace-nowrap"
           >
             Lihat Status Sewa
           </button>
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Form */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         <form
           onSubmit={handleSubmit}
-          className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-5"
+          className="lg:col-span-7 bg-white border border-[#E5E7EB] rounded-xl p-6 space-y-5"
         >
-          <h1 className="text-lg font-extrabold text-[#1E293B]">Ajukan Sewa Kos</h1>
+          <h1 className="font-display text-xl font-extrabold text-[#111827]">
+            Ajukan Sewa Kamar
+          </h1>
 
           {errorMsg && (
-            <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-red-800">
+            <div className="p-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-xs font-semibold text-[#B91C1C]">
               {errorMsg}
             </div>
           )}
 
-          <div className="space-y-3.5">
+          <div className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-[#1E293B] mb-1">
+              <label className="block text-xs font-semibold text-[#111827] mb-1">
                 Nama Lengkap Sesuai KTP
               </label>
               <input
@@ -192,14 +193,14 @@ export const ApplicationPage: React.FC<ApplicationPageProps> = ({
                   setFullName(e.target.value);
                   setErrorMsg(null);
                 }}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm focus:outline-none focus:border-[#6F5E4E]"
+                className="w-full h-10 px-3.5 rounded-lg border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#4B3F35]"
                 required
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#1E293B] mb-1">
+                <label className="block text-xs font-semibold text-[#111827] mb-1">
                   Nomor WhatsApp
                 </label>
                 <input
@@ -210,13 +211,13 @@ export const ApplicationPage: React.FC<ApplicationPageProps> = ({
                     setErrorMsg(null);
                   }}
                   placeholder="081234567890"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm focus:outline-none focus:border-[#6F5E4E]"
+                  className="w-full h-10 px-3.5 rounded-lg border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#4B3F35]"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#1E293B] mb-1">
+                <label className="block text-xs font-semibold text-[#111827] mb-1">
                   Email Aktif
                 </label>
                 <input
@@ -226,14 +227,14 @@ export const ApplicationPage: React.FC<ApplicationPageProps> = ({
                     setEmail(e.target.value);
                     setErrorMsg(null);
                   }}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm focus:outline-none focus:border-[#6F5E4E]"
+                  className="w-full h-10 px-3.5 rounded-lg border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#4B3F35]"
                   required
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#1E293B] mb-2">
+              <label className="block text-xs font-semibold text-[#111827] mb-2">
                 Durasi Sewa
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -242,10 +243,10 @@ export const ApplicationPage: React.FC<ApplicationPageProps> = ({
                     key={dur}
                     type="button"
                     onClick={() => setRentalDuration(dur)}
-                    className={`py-2 px-3 rounded-xl text-xs font-bold border transition-colors ${
+                    className={`h-10 px-3 rounded-lg text-xs font-bold border transition-colors ${
                       rentalDuration === dur
-                        ? 'bg-[#6F5E4E] text-white border-[#6F5E4E]'
-                        : 'bg-white text-[#1E293B] border-[#E2E8F0] hover:bg-slate-50'
+                        ? 'bg-[#4B3F35] text-white border-[#4B3F35]'
+                        : 'bg-white text-[#111827] border-[#E5E7EB] hover:bg-[#F9FAFB]'
                     }`}
                   >
                     {dur}
@@ -255,20 +256,20 @@ export const ApplicationPage: React.FC<ApplicationPageProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#1E293B] mb-1">
+              <label className="block text-xs font-semibold text-[#111827] mb-1">
                 Tanggal Mulai Masuk
               </label>
               <input
                 type="date"
                 value={startDateIso}
                 onChange={(e) => setStartDateIso(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm focus:outline-none focus:border-[#6F5E4E] tabular-nums"
+                className="w-full h-10 px-3.5 rounded-lg border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#4B3F35] tabular-nums"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#1E293B] mb-1">
+              <label className="block text-xs font-semibold text-[#111827] mb-1">
                 Catatan untuk Pemilik Kos (Opsional)
               </label>
               <textarea
@@ -276,47 +277,44 @@ export const ApplicationPage: React.FC<ApplicationPageProps> = ({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Contoh: Mohon kamar lantai 2 dekat jendela..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm focus:outline-none focus:border-[#6F5E4E]"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#4B3F35]"
               />
             </div>
 
-            {/* KTP Upload */}
-            <div className="pt-1">
-              <label className="block text-xs font-semibold text-[#1E293B] mb-2">
+            <div>
+              <label className="block text-xs font-semibold text-[#111827] mb-2">
                 Lampiran KTP (Foto atau PDF)
               </label>
-              <div className="flex flex-wrap gap-2.5">
-                <label className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] hover:bg-slate-50 text-xs font-semibold text-[#1E293B] cursor-pointer">
-                  <Upload className="w-4 h-4 text-[#6F5E4E]" />
-                  <span>Unggah Foto / PDF KTP</span>
-                  <input
-                    type="file"
-                    accept="image/*,application/pdf"
-                    onChange={handleFilePick}
-                    className="hidden"
-                  />
-                </label>
-              </div>
+              <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#E5E7EB] hover:bg-[#F9FAFB] text-xs font-semibold text-[#111827] cursor-pointer transition-colors">
+                <Upload className="w-4 h-4 text-[#4B3F35]" />
+                <span>Unggah Foto / PDF KTP</span>
+                <input
+                  type="file"
+                  accept="image/*,application/pdf"
+                  onChange={handleFilePick}
+                  className="hidden"
+                />
+              </label>
 
               {ktpImageUri && (
-                <div className="mt-3 p-3 rounded-xl bg-[#F9FAFB] border border-[#E2E8F0] flex items-center justify-between gap-3">
+                <div className="mt-3 p-3 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB] flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     {isPdfFile(ktpImageUri) ? (
-                      <div className="w-10 h-10 rounded-lg bg-red-50 text-red-700 flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-lg bg-[#FEF2F2] text-[#B91C1C] flex items-center justify-center shrink-0">
                         <FileText className="w-5 h-5" />
                       </div>
                     ) : (
                       <img
                         src={ktpImageUri}
                         alt="Pratinjau KTP"
-                        className="w-14 h-10 rounded-lg object-cover border border-[#E2E8F0] shrink-0"
+                        className="w-14 h-10 rounded-md object-cover border border-[#E5E7EB] shrink-0"
                       />
                     )}
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-[#1E293B] truncate">
+                      <p className="text-xs font-bold text-[#111827] truncate">
                         {extractFileName(ktpImageUri)}
                       </p>
-                      <p className="text-[11px] text-[#10B981] font-semibold flex items-center gap-1">
+                      <p className="text-[11px] text-[#047857] font-semibold flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3" />
                         Siap dilampirkan
                       </p>
@@ -325,7 +323,7 @@ export const ApplicationPage: React.FC<ApplicationPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setKtpImageUri('')}
-                    className="p-1.5 rounded-lg text-red-700 hover:bg-red-50"
+                    className="p-1.5 rounded-lg text-[#B91C1C] hover:bg-[#FEF2F2]"
                     aria-label="Hapus lampiran KTP"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -338,40 +336,41 @@ export const ApplicationPage: React.FC<ApplicationPageProps> = ({
           <button
             type="submit"
             disabled={hasPendingApplicationForCurrentUser || kos.availableRooms <= 0}
-            className="w-full py-3.5 rounded-xl bg-[#6F5E4E] hover:bg-[#534538] disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-sm font-bold transition-colors"
+            className="w-full h-11 rounded-lg bg-[#10B981] hover:bg-[#059669] disabled:bg-[#D1D5DB] disabled:cursor-not-allowed text-white text-sm font-bold transition-colors"
           >
             Kirim Pengajuan Sewa
           </button>
         </form>
 
-        {/* Summary Card */}
         <div className="lg:col-span-5">
-          <div className="bg-white border border-[#E2E8F0] rounded-2xl p-5 space-y-4">
-            <h2 className="text-sm font-bold text-[#1E293B]">Ringkasan Properti</h2>
+          <div className="lg:sticky lg:top-24 bg-white border border-[#E5E7EB] rounded-xl p-6 space-y-4">
+            <h2 className="font-display text-sm font-bold text-[#111827]">
+              Ringkasan Properti Dipilih
+            </h2>
             <div>
-              <p className="text-base font-extrabold text-[#1E293B]">{kos.name}</p>
-              <p className="text-xs text-[#64748B] mt-0.5">{kos.address}</p>
-              <p className="text-xs font-semibold text-[#6F5E4E] mt-1">
-                Tipe {kos.roomType} · Sisa {kos.availableRooms} kamar
+              <p className="font-display text-lg font-extrabold text-[#111827]">{kos.name}</p>
+              <p className="text-xs text-[#6B7280] mt-0.5">{kos.address}</p>
+              <p className="text-xs font-semibold text-[#047857] mt-1.5">
+                Kos {kos.roomType} · Sisa {kos.availableRooms} kamar
               </p>
             </div>
 
-            <div className="border-t border-[#E2E8F0] pt-3 space-y-2 text-xs">
-              <div className="flex justify-between text-[#64748B]">
+            <div className="border-t border-[#E5E7EB] pt-4 space-y-2.5 text-xs">
+              <div className="flex justify-between text-[#4B5563]">
                 <span>Sewa kamar / bulan</span>
-                <span className="font-semibold text-[#1E293B] tabular-nums">
+                <span className="font-semibold text-[#111827] tabular-nums">
                   {formatRupiah(kos.priceInt)}
                 </span>
               </div>
-              <div className="flex justify-between text-[#64748B]">
+              <div className="flex justify-between text-[#4B5563]">
                 <span>Listrik + Air + Laundry (5kg)</span>
-                <span className="font-semibold text-[#1E293B] tabular-nums">
+                <span className="font-semibold text-[#111827] tabular-nums">
                   {formatRupiah(kos.electricityFee + kos.waterFee + kos.laundryFee)}
                 </span>
               </div>
-              <div className="pt-2 border-t border-[#E2E8F0] flex justify-between text-sm font-extrabold text-[#1E293B]">
-                <span>Total per Bulan</span>
-                <span className="text-[#6F5E4E] tabular-nums">
+              <div className="pt-3 border-t border-[#E5E7EB] flex justify-between text-sm font-extrabold text-[#111827]">
+                <span>Estimasi Total / Bulan</span>
+                <span className="font-display text-base text-[#4B3F35] tabular-nums">
                   {formatRupiah(getKosTotalWithLaundry(kos))}
                 </span>
               </div>

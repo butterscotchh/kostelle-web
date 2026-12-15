@@ -2,27 +2,39 @@
 
 @layer base {
   :root {
-    --earthy-brown: #6F5E4E;
-    --earthy-brown-dark: #534538;
-    --earthy-brown-light: #8B7D6B;
-    --warm-sand: #EFEAE4;
-    --warm-surface-variant: #F3EFEA;
-    --muted-green: #10B981;
-    --muted-green-dark: #065F46;
-    --warm-ochre: #B7791F;
-    --warm-ochre-dark: #8A5A12;
-    --terracotta-error: #B91C1C;
-    --surface-warm: #F9FAFB;
-    --card-background: #FFFFFF;
-    --text-primary: #1E293B;
-    --text-secondary: #64748B;
-    --outline-border: #E2E8F0;
+    --brand-espresso: #4B3F35;
+    --brand-espresso-dark: #3A3028;
+    --brand-emerald: #10B981;
+    --brand-emerald-dark: #047857;
+    --surface-canvas: #F8F9FA;
+    --surface-card: #FFFFFF;
+    --surface-warm: #F4F2EE;
+    --ink-primary: #111827;
+    --ink-secondary: #4B5563;
+    --ink-muted: #6B7280;
+    --border-hairline: #E5E7EB;
+  }
+
+  html {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F8F9FA;
+    color: #111827;
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #F9FAFB;
-    color: #1E293B;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F8F9FA;
+    color: #111827;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', 'DM Sans', sans-serif;
+  }
+
+  .font-mono-code {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   }
 }
 

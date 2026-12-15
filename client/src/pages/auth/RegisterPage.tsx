@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Eye, EyeOff } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Eye, EyeOff } from 'lucide-react';
 import { useKostella } from '../../context/KostellaContext';
 import { AppRoute, UserRole } from '../../types/kostelle';
 import {
@@ -8,7 +8,7 @@ import {
   validateFullName,
   validatePassword,
 } from '../../utils/formatters';
-import { KostelleLogoMark } from '../../components/SharedWidgets';
+import { KostelleLogoFull, KostelleLogoMark } from '../../components/SharedWidgets';
 
 interface RegisterPageProps {
   initialRole: UserRole;
@@ -77,29 +77,63 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] flex flex-col justify-center py-8 px-4">
-      <div className="max-w-md w-full mx-auto">
-        <button
-          type="button"
-          onClick={() => onNavigate({ name: 'landing' })}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#6F5E4E] hover:text-[#534538] mb-6"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Kembali ke Beranda</span>
-        </button>
+    <div className="min-h-screen bg-[#F8F9FA] flex flex-col">
+      <header className="bg-white border-b border-[#E5E7EB]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => onNavigate({ name: 'landing' })}
+            className="flex items-center gap-2.5"
+          >
+            <KostelleLogoMark size={34} />
+            <span className="font-display text-xl font-extrabold tracking-tight text-[#4B3F35]">
+              Kostelle
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate({ name: 'landing' })}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4B5563] hover:text-[#111827]"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Beranda</span>
+          </button>
+        </div>
+      </header>
 
-        <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 shadow-sm">
-          <div className="flex items-center gap-3 mb-5">
-            <KostelleLogoMark size={38} />
-            <div>
-              <h1 className="text-xl font-extrabold text-[#1E293B]">Daftar Akun Kostelle</h1>
-              <p className="text-xs text-[#64748B]">
-                Buat akun baru sesuai peran Anda
-              </p>
+      <main className="flex-1 max-w-[1060px] w-full mx-auto px-4 sm:px-6 py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="hidden lg:flex lg:col-span-5 flex-col gap-6 pr-4">
+          <KostelleLogoFull size={92} />
+          <div>
+            <h2 className="font-display text-3xl font-extrabold text-[#111827] tracking-tight leading-tight">
+              Mulai cari kos atau kelola kamar dalam hitungan menit.
+            </h2>
+            <p className="text-sm text-[#4B5563] mt-3 leading-relaxed">
+              Pendaftaran gratis tanpa biaya tambahan. Data akun tersimpan aman untuk pengajuan sewa
+              atau pengelolaan properti kos Anda.
+            </p>
+          </div>
+          <div className="space-y-2.5 text-sm text-[#111827] border-t border-[#E5E7EB] pt-5">
+            <div className="flex items-center gap-2.5">
+              <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" />
+              <span>Ajukan sewa &amp; unggah KTP langsung dari web</span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" />
+              <span>Kelola properti, unit kamar &amp; tagihan penyewa</span>
             </div>
           </div>
+        </div>
 
-          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#EFEAE4] mb-6">
+        <div className="lg:col-span-7 max-w-md w-full mx-auto bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-8 shadow-xs">
+          <div className="mb-5">
+            <h1 className="font-display text-2xl font-extrabold text-[#111827]">
+              Daftar Akun Kostelle
+            </h1>
+            <p className="text-xs text-[#6B7280] mt-1">Buat akun baru sesuai peran Anda</p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#F4F2EE] mb-5">
             <button
               type="button"
               onClick={() => {
@@ -108,8 +142,8 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
               }}
               className={`py-2 px-3 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
                 selectedRole === 'TENANT'
-                  ? 'bg-white text-[#1E293B] shadow-xs'
-                  : 'text-[#64748B] hover:text-[#1E293B]'
+                  ? 'bg-white text-[#111827] shadow-xs'
+                  : 'text-[#6B7280] hover:text-[#111827]'
               }`}
             >
               Pencari Kos
@@ -122,8 +156,8 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
               }}
               className={`py-2 px-3 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
                 selectedRole === 'OWNER'
-                  ? 'bg-white text-[#1E293B] shadow-xs'
-                  : 'text-[#64748B] hover:text-[#1E293B]'
+                  ? 'bg-white text-[#111827] shadow-xs'
+                  : 'text-[#6B7280] hover:text-[#111827]'
               }`}
             >
               Pemilik Kos
@@ -131,14 +165,14 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
           </div>
 
           {formError && (
-            <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-800">
+            <div className="mb-4 p-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-xs font-medium text-[#B91C1C]">
               {formError}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-3.5">
             <div>
-              <label className="block text-xs font-semibold text-[#1E293B] mb-1">
+              <label className="block text-xs font-semibold text-[#111827] mb-1">
                 Nama Lengkap
               </label>
               <input
@@ -149,14 +183,12 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                   setFormError(null);
                 }}
                 placeholder="Contoh: Nadia Putri"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm focus:outline-none focus:border-[#6F5E4E]"
+                className="w-full h-10 px-3.5 rounded-lg border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#4B3F35]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#1E293B] mb-1">
-                Email
-              </label>
+              <label className="block text-xs font-semibold text-[#111827] mb-1">Email</label>
               <input
                 type="email"
                 value={email}
@@ -165,12 +197,12 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                   setFormError(null);
                 }}
                 placeholder="nama@email.com"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm focus:outline-none focus:border-[#6F5E4E]"
+                className="w-full h-10 px-3.5 rounded-lg border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#4B3F35]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#1E293B] mb-1">
+              <label className="block text-xs font-semibold text-[#111827] mb-1">
                 Nomor WhatsApp (Opsional)
               </label>
               <input
@@ -178,14 +210,12 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                 value={phoneNumber}
                 onChange={(e) => setPhoneNumber(e.target.value)}
                 placeholder="08xxxxxxxxxx"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm focus:outline-none focus:border-[#6F5E4E]"
+                className="w-full h-10 px-3.5 rounded-lg border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#4B3F35]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#1E293B] mb-1">
-                Kata Sandi
-              </label>
+              <label className="block text-xs font-semibold text-[#111827] mb-1">Kata Sandi</label>
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
@@ -195,12 +225,12 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                     setFormError(null);
                   }}
                   placeholder="Minimal 6 karakter"
-                  className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-[#E2E8F0] text-sm focus:outline-none focus:border-[#6F5E4E]"
+                  className="w-full h-10 px-3.5 pr-10 rounded-lg border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#4B3F35]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280]"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -208,7 +238,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#1E293B] mb-1">
+              <label className="block text-xs font-semibold text-[#111827] mb-1">
                 Konfirmasi Kata Sandi
               </label>
               <input
@@ -219,30 +249,30 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                   setFormError(null);
                 }}
                 placeholder="Ulangi kata sandi"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm focus:outline-none focus:border-[#6F5E4E]"
+                className="w-full h-10 px-3.5 rounded-lg border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#4B3F35]"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-3 rounded-xl bg-[#6F5E4E] hover:bg-[#534538] text-white text-sm font-bold transition-colors mt-2"
+              className="w-full h-11 rounded-lg bg-[#4B3F35] hover:bg-[#3A3028] text-white text-sm font-bold transition-colors mt-2"
             >
               Daftar sebagai {selectedRole === 'OWNER' ? 'Pemilik Kos' : 'Pencari Kos'}
             </button>
           </form>
 
-          <p className="text-center text-xs text-[#64748B] mt-6">
+          <p className="text-center text-xs text-[#6B7280] mt-6">
             Sudah punya akun?{' '}
             <button
               type="button"
               onClick={() => onNavigate({ name: 'login', role: selectedRole })}
-              className="font-bold text-[#6F5E4E] hover:underline"
+              className="font-bold text-[#4B3F35] hover:underline"
             >
               Masuk di sini
             </button>
           </p>
         </div>
-      </div>
+      </main>
     </div>
   );
 };

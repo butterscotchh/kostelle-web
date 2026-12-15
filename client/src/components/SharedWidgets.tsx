@@ -3,54 +3,46 @@ import { Bell, CheckCircle2, Clock, CreditCard, Lock, AlertCircle, X } from 'luc
 import { NotificationItem } from '../types/kostelle';
 
 export const KostelleLogoMark: React.FC<{ size?: number; className?: string }> = ({
-  size = 32,
+  size = 36,
   className = '',
 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 40 40"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-hidden="true"
+  <img
+    src="/images/kostelle-logo.png"
+    alt="Kostelle"
+    referrerPolicy="no-referrer"
+    style={{ width: size, height: size }}
+    className={`object-contain shrink-0 ${className}`}
+  />
+);
+
+export const KostelleLogoFull: React.FC<{ size?: number; className?: string }> = ({
+  size = 84,
+  className = '',
+}) => (
+  <div
+    style={{ width: size, height: size }}
+    className={`rounded-2xl border border-[#E5E7EB] bg-white p-3 shrink-0 flex items-center justify-center shadow-xs ${className}`}
   >
-    <rect width="40" height="40" rx="11" fill="#6F5E4E" />
-    <path
-      d="M9 20.5L20 11L31 20.5"
-      stroke="#FFFFFF"
-      strokeWidth="2.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+    <img
+      src="/images/kostelle-logo.png"
+      alt="Logo Kostelle"
+      referrerPolicy="no-referrer"
+      className="w-full h-full object-contain"
     />
-    <path
-      d="M12.5 18.5V29C12.5 29.8284 13.1716 30.5 14 30.5H26C26.8284 30.5 27.5 29.8284 27.5 29V18.5"
-      stroke="#FFFFFF"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M17.5 30.5V23.5C17.5 22.6716 18.1716 22 19 22H21C21.8284 22 22.5 22.6716 22.5 23.5V30.5"
-      stroke="#EFEAE4"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
+  </div>
 );
 
 export const StatusBadge: React.FC<{ status: string }> = ({ status }) => {
   const lower = status.trim().toLowerCase();
-  let classes = 'bg-slate-100 text-slate-700 border-slate-200';
+  let classes = 'bg-[#F3F4F6] text-[#374151] border-[#E5E7EB]';
   if (lower === 'lunas' || lower === 'disetujui') {
-    classes = 'bg-emerald-50 text-emerald-800 border-emerald-200';
+    classes = 'bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]';
   } else if (
     lower === 'menunggu verifikasi' ||
     lower === 'pending' ||
     lower === 'menunggu acc'
   ) {
-    classes = 'bg-amber-50 text-amber-800 border-amber-200';
+    classes = 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]';
   } else if (
     lower === 'belum dibayar' ||
     lower === 'belum bayar' ||
@@ -58,12 +50,12 @@ export const StatusBadge: React.FC<{ status: string }> = ({ status }) => {
     lower === 'ditolak' ||
     lower === 'dibatalkan'
   ) {
-    classes = 'bg-red-50 text-red-800 border-red-200';
+    classes = 'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]';
   }
 
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold border whitespace-nowrap ${classes}`}
+      className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold border whitespace-nowrap ${classes}`}
     >
       {status}
     </span>
@@ -78,14 +70,16 @@ export const FeedbackToast: React.FC<{
   if (!message) return null;
   const styles =
     type === 'error'
-      ? 'bg-red-700 text-white'
+      ? 'bg-[#991B1B] text-white border-[#7F1D1D]'
       : type === 'success'
-      ? 'bg-emerald-700 text-white'
-      : 'bg-[#1E293B] text-white';
+      ? 'bg-[#065F46] text-white border-[#047857]'
+      : 'bg-[#111827] text-white border-[#1F2937]';
 
   return (
-    <div className="fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto md:max-w-md z-50 flex items-center justify-between gap-3 px-4 py-3 rounded-xl shadow-lg text-sm font-medium animate-fade-in">
-      <div className={`w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl shadow-lg ${styles}`}>
+    <div className="fixed bottom-18 md:bottom-6 right-4 left-4 md:left-auto md:max-w-md z-50">
+      <div
+        className={`w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border shadow-lg text-sm font-medium ${styles}`}
+      >
         <div className="flex items-center gap-2.5">
           {type === 'error' ? (
             <AlertCircle className="w-4 h-4 shrink-0" />
@@ -113,24 +107,24 @@ export const GuestGateCard: React.FC<{
   onLogin: () => void;
   onRegister: () => void;
 }> = ({ title, description, onLogin, onRegister }) => (
-  <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 md:p-8 text-center max-w-lg mx-auto">
-    <div className="w-12 h-12 rounded-xl bg-[#EFEAE4] text-[#6F5E4E] flex items-center justify-center mx-auto mb-4">
-      <Lock className="w-6 h-6" />
+  <div className="bg-white border border-[#E5E7EB] rounded-2xl p-8 md:p-10 text-center max-w-lg mx-auto">
+    <div className="w-12 h-12 rounded-xl bg-[#F4F2EE] text-[#4B3F35] flex items-center justify-center mx-auto mb-4">
+      <Lock className="w-5 h-5" />
     </div>
-    <h2 className="text-lg font-bold text-[#1E293B] mb-2">{title}</h2>
-    <p className="text-sm text-[#64748B] leading-relaxed mb-6">{description}</p>
+    <h2 className="font-display text-xl font-bold text-[#111827] mb-2">{title}</h2>
+    <p className="text-sm text-[#4B5563] leading-relaxed mb-6">{description}</p>
     <div className="flex flex-col sm:flex-row gap-3 justify-center">
       <button
         type="button"
         onClick={onLogin}
-        className="px-5 py-2.5 rounded-xl bg-[#6F5E4E] hover:bg-[#534538] text-white text-sm font-semibold transition-colors whitespace-nowrap"
+        className="px-5 py-2.5 rounded-lg bg-[#4B3F35] hover:bg-[#3A3028] text-white text-sm font-semibold transition-colors whitespace-nowrap"
       >
         Masuk Akun
       </button>
       <button
         type="button"
         onClick={onRegister}
-        className="px-5 py-2.5 rounded-xl border border-[#6F5E4E] text-[#6F5E4E] hover:bg-[#EFEAE4]/50 text-sm font-semibold transition-colors whitespace-nowrap"
+        className="px-5 py-2.5 rounded-lg border border-[#D1D5DB] text-[#111827] hover:bg-[#F9FAFB] text-sm font-semibold transition-colors whitespace-nowrap"
       >
         Daftar Akun Baru
       </button>
@@ -142,23 +136,23 @@ export const NotificationCard: React.FC<{ item: NotificationItem }> = ({ item })
   const Icon =
     item.type === 'BILL' ? CreditCard : item.type === 'PAYMENT' ? CheckCircle2 : Clock;
   const iconTone = item.isPaid
-    ? 'bg-emerald-50 text-emerald-700'
+    ? 'bg-[#ECFDF5] text-[#047857]'
     : item.type === 'BILL'
-    ? 'bg-amber-50 text-amber-800'
-    : 'bg-[#EFEAE4] text-[#6F5E4E]';
+    ? 'bg-[#FFFBEB] text-[#B45309]'
+    : 'bg-[#F4F2EE] text-[#4B3F35]';
 
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-xl p-4 flex items-start gap-3.5">
-      <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${iconTone}`}>
+    <div className="bg-white border border-[#E5E7EB] rounded-xl p-4 sm:p-5 flex items-start gap-4 hover:border-[#D1D5DB] transition-colors">
+      <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${iconTone}`}>
         {item.type ? <Icon className="w-5 h-5" /> : <Bell className="w-5 h-5" />}
       </div>
       <div className="flex-1 min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-          <h4 className="text-sm font-bold text-[#1E293B]">{item.title}</h4>
+          <h4 className="font-display text-sm font-bold text-[#111827]">{item.title}</h4>
           {item.statusBadge && <StatusBadge status={item.statusBadge} />}
         </div>
-        <p className="text-sm text-[#64748B] leading-relaxed">{item.description}</p>
-        <p className="text-xs text-[#64748B] mt-2 tabular-nums">{item.timestamp}</p>
+        <p className="text-sm text-[#4B5563] leading-relaxed">{item.description}</p>
+        <p className="text-xs text-[#6B7280] mt-2 tabular-nums">{item.timestamp}</p>
       </div>
     </div>
   );

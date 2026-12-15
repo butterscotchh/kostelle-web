@@ -54,7 +54,7 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
 
   if (userSession.isGuest || !userSession.isLoggedIn) {
     return (
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
         <GuestGateCard
           title="Masuk untuk Melihat Tagihan & Aktivitas"
           description="Kelola tagihan sewa bulanan, unggah bukti pembayaran BCA VA atau QRIS, dan pantau pembaruan dari pemilik kos."
@@ -66,21 +66,20 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-      <div>
-        <h1 className="text-2xl font-extrabold text-[#1E293B] tracking-tight">
+    <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+      <div className="border-b border-[#E5E7EB] pb-4">
+        <h1 className="font-display text-2xl font-extrabold text-[#111827] tracking-tight">
           Tagihan &amp; Aktivitas
         </h1>
-        <p className="text-sm text-[#64748B] mt-0.5">
-          Ringkasan tagihan bulanan dan notifikasi sewa Anda
+        <p className="text-sm text-[#6B7280] mt-0.5">
+          Ringkasan tagihan bulanan dan riwayat aktivitas penyewa
         </p>
       </div>
 
-      {/* Featured Active Bill */}
       {activeBill && (
-        <div className="bg-[#6F5E4E] text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+        <div className="bg-[#4B3F35] text-white rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#EFEAE4]">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#A7F3D0]">
               <CreditCard className="w-4 h-4" />
               <span>
                 {activeBill.status === 'Menunggu Verifikasi'
@@ -88,16 +87,17 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
                   : 'Tagihan Aktif Jatuh Tempo'}
               </span>
             </div>
-            <h2 className="text-lg font-extrabold">
+            <h2 className="font-display text-lg font-extrabold">
               {activeBill.kosName} · Kamar {activeBill.roomNumber}
             </h2>
-            <p className="text-xs text-[#EFEAE4] tabular-nums">
-              {activeBill.invoiceId} · {activeBill.period} · Jatuh tempo {activeBill.dueDate}
+            <p className="text-xs text-[#E5E7EB] tabular-nums">
+              <span className="font-mono-code">{activeBill.invoiceId}</span> · {activeBill.period}{' '}
+              · Jatuh tempo {activeBill.dueDate}
             </p>
           </div>
 
           <div className="flex sm:flex-col sm:items-end justify-between gap-3">
-            <p className="text-xl font-extrabold tabular-nums">
+            <p className="font-display text-2xl font-extrabold tabular-nums">
               {formatRupiah(activeBill.totalAmount)}
             </p>
             <button
@@ -105,7 +105,7 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
               onClick={() =>
                 onNavigate({ name: 'payment', invoiceId: activeBill.invoiceId })
               }
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-[#534538] hover:bg-[#EFEAE4] text-xs font-bold whitespace-nowrap transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#10B981] hover:bg-[#059669] text-white text-xs font-bold whitespace-nowrap transition-colors"
             >
               <span>
                 {activeBill.status === 'Menunggu Verifikasi' ? 'Lihat Status' : 'Bayar Sekarang'}
@@ -116,108 +116,106 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
         </div>
       )}
 
-      {/* Monthly Invoices List */}
-      <section className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-sm font-bold uppercase tracking-wide text-[#64748B]">
-            Daftar Tagihan Bulanan
-          </h2>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        {/* Invoices Column */}
+        <section className="lg:col-span-7 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#6B7280]">
+              Daftar Tagihan Bulanan
+            </h2>
 
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#EFEAE4]">
-            {(['Semua', 'Belum dibayar', 'Lunas'] as const).map((tab) => (
-              <button
-                key={tab}
-                type="button"
-                onClick={() => setFilterTab(tab)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap ${
-                  filterTab === tab ? 'bg-white text-[#1E293B] shadow-xs' : 'text-[#64748B]'
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
+            <div className="flex items-center gap-1 p-1 rounded-lg bg-[#F4F2EE]">
+              {(['Semua', 'Belum dibayar', 'Lunas'] as const).map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setFilterTab(tab)}
+                  className={`px-3 py-1.5 rounded-md text-xs font-bold transition-colors whitespace-nowrap ${
+                    filterTab === tab ? 'bg-white text-[#111827] shadow-xs' : 'text-[#6B7280]'
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
 
-        {filteredInvoices.length === 0 ? (
-          <div className="bg-white border border-[#E2E8F0] rounded-2xl p-8 text-center">
-            <p className="text-sm font-bold text-[#1E293B]">
-              Tidak ada tagihan pada kategori ini
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {filteredInvoices.map((inv) => (
-              <div
-                key={inv.invoiceId}
-                className="bg-white border border-[#E2E8F0] rounded-2xl p-4 flex flex-col justify-between gap-3"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-xs font-bold text-[#64748B] tabular-nums">
-                      {inv.invoiceId}
-                    </p>
-                    <h3 className="text-sm font-extrabold text-[#1E293B] mt-0.5">
+          {filteredInvoices.length === 0 ? (
+            <div className="bg-white border border-[#E5E7EB] rounded-xl p-10 text-center">
+              <p className="font-display text-sm font-bold text-[#111827]">
+                Tidak ada tagihan pada kategori ini
+              </p>
+            </div>
+          ) : (
+            <div className="bg-white border border-[#E5E7EB] rounded-xl divide-y divide-[#E5E7EB]">
+              {filteredInvoices.map((inv) => (
+                <div
+                  key={inv.invoiceId}
+                  className="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4"
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2.5">
+                      <span className="font-mono-code text-xs font-semibold text-[#6B7280]">
+                        {inv.invoiceId}
+                      </span>
+                      <StatusBadge status={inv.status} />
+                    </div>
+                    <h3 className="font-display text-sm font-extrabold text-[#111827] mt-1">
                       {inv.kosName} · Kamar {inv.roomNumber}
                     </h3>
-                    <p className="text-xs text-[#64748B] mt-0.5">{inv.period}</p>
-                  </div>
-                  <StatusBadge status={inv.status} />
-                </div>
-
-                <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between gap-3">
-                  <div>
-                    <p className="text-[11px] text-[#64748B] tabular-nums">
-                      Jatuh tempo {inv.dueDate}
+                    <p className="text-xs text-[#6B7280] mt-0.5 tabular-nums">
+                      {inv.period} · Jatuh tempo {inv.dueDate}
                     </p>
-                    <p className="text-base font-extrabold text-[#1E293B] tabular-nums">
+                  </div>
+
+                  <div className="flex items-center gap-4">
+                    <p className="font-display text-base font-extrabold text-[#111827] tabular-nums">
                       {formatRupiah(inv.totalAmount)}
                     </p>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate({ name: 'payment', invoiceId: inv.invoiceId })}
+                      className={`px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-colors ${
+                        inv.status === 'Belum dibayar'
+                          ? 'bg-[#10B981] hover:bg-[#059669] text-white'
+                          : 'border border-[#E5E7EB] hover:bg-[#F9FAFB] text-[#111827]'
+                      }`}
+                    >
+                      {inv.status === 'Belum dibayar'
+                        ? 'Bayar'
+                        : inv.status === 'Lunas'
+                        ? 'Bukti Lunas'
+                        : 'Detail'}
+                    </button>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => onNavigate({ name: 'payment', invoiceId: inv.invoiceId })}
-                    className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
-                      inv.status === 'Belum dibayar'
-                        ? 'bg-[#6F5E4E] hover:bg-[#534538] text-white'
-                        : 'border border-[#E2E8F0] hover:bg-slate-50 text-[#1E293B]'
-                    }`}
-                  >
-                    {inv.status === 'Belum dibayar'
-                      ? 'Bayar'
-                      : inv.status === 'Lunas'
-                      ? 'Bukti Lunas'
-                      : 'Detail'}
-                  </button>
                 </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
+              ))}
+            </div>
+          )}
+        </section>
 
-      {/* Activity Notifications */}
-      <section className="space-y-3">
-        <div className="flex items-center gap-2">
-          <Bell className="w-4 h-4 text-[#6F5E4E]" />
-          <h2 className="text-sm font-bold uppercase tracking-wide text-[#64748B]">
-            Riwayat Aktivitas
-          </h2>
-        </div>
+        {/* Activity Feed Column */}
+        <section className="lg:col-span-5 space-y-4">
+          <div className="flex items-center gap-2">
+            <Bell className="w-4 h-4 text-[#4B3F35]" />
+            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#6B7280]">
+              Riwayat Aktivitas
+            </h2>
+          </div>
 
-        {myNotifications.length === 0 ? (
-          <div className="bg-white border border-[#E2E8F0] rounded-2xl p-8 text-center text-sm text-[#64748B]">
-            Belum ada aktivitas terbaru.
-          </div>
-        ) : (
-          <div className="space-y-3">
-            {myNotifications.map((item) => (
-              <NotificationCard key={item.id} item={item} />
-            ))}
-          </div>
-        )}
-      </section>
+          {myNotifications.length === 0 ? (
+            <div className="bg-white border border-[#E5E7EB] rounded-xl p-8 text-center text-sm text-[#6B7280]">
+              Belum ada aktivitas terbaru.
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {myNotifications.map((item) => (
+                <NotificationCard key={item.id} item={item} />
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   );
 };

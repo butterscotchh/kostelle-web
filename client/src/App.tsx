@@ -163,7 +163,7 @@ const KostellaAppShell: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] text-[#1E293B]">
+    <div className="min-h-screen bg-[#F8F9FA] text-[#111827]">
       {!isAuthScreen && (
         <AppNavigation
           role={isOwnerRoute || userSession.role === 'OWNER' ? 'OWNER' : 'TENANT'}

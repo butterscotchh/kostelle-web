@@ -26,7 +26,6 @@ export const KosMapView: React.FC<KosMapViewProps> = ({
     [kosList, selectedKosId]
   );
 
-  // Project lat/lng points onto a normalized [12%..88%] bounding canvas
   const plottedPoints = useMemo(() => {
     const allCoords: Array<{ lat: number; lng: number }> = kosList.map((k) => ({
       lat: k.latitude,
@@ -71,26 +70,24 @@ export const KosMapView: React.FC<KosMapViewProps> = ({
   }, [kosList, userCoordinates]);
 
   return (
-    <div className="rounded-2xl overflow-hidden border border-[#E2E8F0] bg-[#EFEAE4]">
+    <div className="rounded-xl overflow-hidden border border-[#E5E7EB] bg-[#F4F2EE]">
       <div className={`relative w-full ${heightClass} overflow-hidden select-none`}>
-        {/* Base local map visual backdrop + subtle cartographic grid */}
         <img
           src="/images/map.png"
           alt="Peta area Sleman & UGM"
-          className="absolute inset-0 w-full h-full object-cover opacity-80"
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 w-full h-full object-cover opacity-85"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-b from-white/15 via-transparent to-[#1E293B]/15"
+          className="absolute inset-0 bg-gradient-to-b from-white/15 via-transparent to-[#111827]/15"
           aria-hidden="true"
         />
 
-        {/* Road & zone labels for spatial clarity */}
-        <div className="absolute top-3 left-3 bg-white/95 backdrop-blur px-3 py-1.5 rounded-xl border border-[#E2E8F0] shadow-sm text-xs font-semibold text-[#1E293B] flex items-center gap-1.5">
-          <MapPin className="w-3.5 h-3.5 text-[#6F5E4E]" />
+        <div className="absolute top-3 left-3 bg-white/95 backdrop-blur px-3 py-1.5 rounded-lg border border-[#E5E7EB] shadow-xs text-xs font-semibold text-[#111827] flex items-center gap-1.5">
+          <MapPin className="w-3.5 h-3.5 text-[#10B981]" />
           <span>Area Sleman &amp; Kampus UGM</span>
         </div>
 
-        {/* User live GPS marker */}
         {plottedPoints.userMarker && (
           <div
             style={{
@@ -99,14 +96,13 @@ export const KosMapView: React.FC<KosMapViewProps> = ({
             }}
             className="absolute -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center pointer-events-none"
           >
-            <span className="px-2 py-0.5 rounded-md bg-blue-700 text-white text-[10px] font-bold shadow mb-1 whitespace-nowrap">
-              Lokasi Anda
+            <span className="px-2 py-0.5 rounded bg-[#047857] text-white text-[10px] font-bold shadow mb-1 whitespace-nowrap">
+              Titik UGM
             </span>
-            <span className="w-4 h-4 rounded-full bg-blue-600 border-2 border-white shadow-md ring-4 ring-blue-500/30" />
+            <span className="w-3.5 h-3.5 rounded-full bg-[#10B981] border-2 border-white shadow-md ring-4 ring-[#10B981]/30" />
           </div>
         )}
 
-        {/* Kos pins */}
         {plottedPoints.kosMarkers.map(({ kos, leftPct, topPct }) => {
           const isSelected = focusedKos?.id === kos.id;
           return (
@@ -121,19 +117,19 @@ export const KosMapView: React.FC<KosMapViewProps> = ({
               title={`${kos.name} — ${formatRupiah(kos.priceInt)}`}
             >
               <div
-                className={`px-2.5 py-1 rounded-xl text-xs font-bold shadow-md border flex items-center gap-1 whitespace-nowrap ${
+                className={`px-2.5 py-1 rounded-lg text-xs font-bold shadow-md border flex items-center gap-1 whitespace-nowrap ${
                   isSelected
-                    ? 'bg-[#6F5E4E] text-white border-[#534538]'
-                    : 'bg-white text-[#1E293B] border-[#E2E8F0]'
+                    ? 'bg-[#4B3F35] text-white border-[#3A3028]'
+                    : 'bg-white text-[#111827] border-[#E5E7EB]'
                 }`}
               >
                 <span className="tabular-nums">{formatRupiah(kos.priceInt)}</span>
               </div>
               <div
-                className={`w-2.5 h-2.5 rotate-45 mx-auto -mt-1.5 border-r border-b ${
+                className={`w-2 h-2 rotate-45 mx-auto -mt-1 border-r border-b ${
                   isSelected
-                    ? 'bg-[#6F5E4E] border-[#534538]'
-                    : 'bg-white border-[#E2E8F0]'
+                    ? 'bg-[#4B3F35] border-[#3A3028]'
+                    : 'bg-white border-[#E5E7EB]'
                 }`}
               />
             </button>
@@ -141,15 +137,18 @@ export const KosMapView: React.FC<KosMapViewProps> = ({
         })}
       </div>
 
-      {/* Selected kos footer strip */}
       {focusedKos && (
-        <div className="bg-white px-4 py-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-white px-4 py-3 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-sm font-bold text-[#1E293B] truncate">{focusedKos.name}</p>
-            <p className="text-xs text-[#64748B] truncate tabular-nums">
-              Koordinat {formatCoordinates(focusedKos.latitude, focusedKos.longitude)}
+            <p className="font-display text-sm font-bold text-[#111827] truncate">
+              {focusedKos.name}
+            </p>
+            <p className="text-xs text-[#6B7280] truncate tabular-nums">
+              <span className="font-mono-code">
+                {formatCoordinates(focusedKos.latitude, focusedKos.longitude)}
+              </span>
               {userCoordinates
-                ? ` · ${formatDistanceLabel(focusedKos.distanceMeters)} dari Anda`
+                ? ` · ${formatDistanceLabel(focusedKos.distanceMeters)} dari titik kampus`
                 : ` · ${focusedKos.distanceToCampus}`}
             </p>
           </div>
@@ -158,7 +157,7 @@ export const KosMapView: React.FC<KosMapViewProps> = ({
               href={getGoogleMapsUrl(focusedKos.latitude, focusedKos.longitude, focusedKos.name)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EFEAE4] hover:bg-[#E2D9CE] text-[#534538] text-xs font-semibold transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F4F2EE] hover:bg-[#EAE5DD] text-[#4B3F35] text-xs font-semibold transition-colors whitespace-nowrap"
             >
               <Navigation className="w-3.5 h-3.5" />
               <span>Buka Google Maps</span>

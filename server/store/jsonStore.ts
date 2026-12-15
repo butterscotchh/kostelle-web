@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -13,9 +14,31 @@ import { reconcileKosWithRooms } from '../utils/formatters';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DATA_DIR = path.resolve(__dirname, '../data');
+
+function resolveDataDir(): string {
+  const relativeDir = path.resolve(__dirname, '../data');
+  if (fs.existsSync(relativeDir)) {
+    return relativeDir;
+  }
+  const cwdDir = path.resolve(process.cwd(), 'server/data');
+  if (fs.existsSync(cwdDir)) {
+    return cwdDir;
+  }
+  return relativeDir;
+}
+
+const DATA_DIR = resolveDataDir();
+const TMP_DATA_DIR = path.join(os.tmpdir(), 'kostelle-data');
 
 function readJsonFile<T>(fileName: string, fallback: T): T {
+  const tmpPath = path.join(TMP_DATA_DIR, fileName);
+  if (fs.existsSync(tmpPath)) {
+    try {
+      return JSON.parse(fs.readFileSync(tmpPath, 'utf-8')) as T;
+    } catch {
+      // Fallback to bundled DATA_DIR
+    }
+  }
   const filePath = path.join(DATA_DIR, fileName);
   try {
     const raw = fs.readFileSync(filePath, 'utf-8');
@@ -26,9 +49,19 @@ function readJsonFile<T>(fileName: string, fallback: T): T {
 }
 
 function writeJsonFile<T>(fileName: string, data: T): void {
+  const serialized = JSON.stringify(data, null, 2);
   const filePath = path.join(DATA_DIR, fileName);
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.writeFileSync(filePath, serialized, 'utf-8');
+  } catch {
+    try {
+      fs.mkdirSync(TMP_DATA_DIR, { recursive: true });
+      fs.writeFileSync(path.join(TMP_DATA_DIR, fileName), serialized, 'utf-8');
+    } catch {
+      // Keep in-memory state if filesystem is completely read-only
+    }
+  }
 }
 
 export interface KostelleDatabaseState {

@@ -17,4 +17,5 @@ local.properties
 .env.local
 .aistudio/
 .build-outputs/
-
+node_modules/
+dist/

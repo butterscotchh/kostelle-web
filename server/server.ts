@@ -7,14 +7,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const CLIENT_DIR = path.resolve(__dirname, '../client');
 const CLIENT_DIST = path.resolve(CLIENT_DIR, 'dist');
-const ROOT_PUBLIC_ASSETS = path.resolve(__dirname, '../public/assets');
 const PORT = Number(process.env.PORT) || 3000;
 
 async function startServer() {
   const app = express();
   app.use(express.json({ limit: '15mb' }));
   app.use('/api', apiRouter);
-  app.use('/assets', express.static(ROOT_PUBLIC_ASSETS));
 
   if (process.env.NODE_ENV === 'production') {
     app.use(express.static(CLIENT_DIST));

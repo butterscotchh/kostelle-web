@@ -57,7 +57,16 @@ async function apiRequest<T>(url: string, options?: RequestInit): Promise<T> {
     },
     ...options,
   });
-  const data = await res.json();
+  const text = await res.text();
+  let data: unknown;
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch {
+    throw new Error(`Invalid server response (${res.status})`);
+  }
+  if (!res.ok && (!data || typeof data !== 'object' || !('ok' in data))) {
+    throw new Error(`Request failed (${res.status})`);
+  }
   return data as T;
 }
 

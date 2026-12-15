@@ -2,6 +2,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import accountsSeed from '../data/accounts.json' with { type: 'json' };
+import applicationsSeed from '../data/applications.json' with { type: 'json' };
+import invoicesSeed from '../data/invoices.json' with { type: 'json' };
+import kosSeed from '../data/kos.json' with { type: 'json' };
+import notificationsSeed from '../data/notifications.json' with { type: 'json' };
+import roomsSeed from '../data/rooms.json' with { type: 'json' };
 import {
   Invoice,
   Kos,
@@ -12,11 +18,21 @@ import {
 } from '../types';
 import { reconcileKosWithRooms } from '../utils/formatters';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+function getCurrentDir(): string {
+  try {
+    if (typeof __dirname === 'string' && __dirname) {
+      return __dirname;
+    }
+  } catch {
+    // ESM fallback below
+  }
+  return path.dirname(fileURLToPath(import.meta.url));
+}
+
+const CURRENT_DIR = getCurrentDir();
 
 function resolveDataDir(): string {
-  const relativeDir = path.resolve(__dirname, '../data');
+  const relativeDir = path.resolve(CURRENT_DIR, '../data');
   if (fs.existsSync(relativeDir)) {
     return relativeDir;
   }
@@ -29,6 +45,10 @@ function resolveDataDir(): string {
 
 const DATA_DIR = resolveDataDir();
 const TMP_DATA_DIR = path.join(os.tmpdir(), 'kostelle-data');
+
+function cloneSeed<T>(seed: T): T {
+  return JSON.parse(JSON.stringify(seed)) as T;
+}
 
 function readJsonFile<T>(fileName: string, fallback: T): T {
   const tmpPath = path.join(TMP_DATA_DIR, fileName);
@@ -44,7 +64,7 @@ function readJsonFile<T>(fileName: string, fallback: T): T {
     const raw = fs.readFileSync(filePath, 'utf-8');
     return JSON.parse(raw) as T;
   } catch {
-    return fallback;
+    return cloneSeed(fallback);
   }
 }
 
@@ -52,7 +72,9 @@ function writeJsonFile<T>(fileName: string, data: T): void {
   const serialized = JSON.stringify(data, null, 2);
   const filePath = path.join(DATA_DIR, fileName);
   try {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+    if (!fs.existsSync(DATA_DIR)) {
+      throw new Error('DATA_DIR unavailable');
+    }
     fs.writeFileSync(filePath, serialized, 'utf-8');
   } catch {
     try {
@@ -73,16 +95,28 @@ export interface KostelleDatabaseState {
   accounts: Record<string, RegisteredAccount>;
 }
 
-const initialRooms = readJsonFile<RoomUnit[]>('rooms.json', []);
-const initialKos = reconcileKosWithRooms(readJsonFile<Kos[]>('kos.json', []), initialRooms);
+const initialRooms = readJsonFile<RoomUnit[]>('rooms.json', roomsSeed as RoomUnit[]);
+const initialKos = reconcileKosWithRooms(
+  readJsonFile<Kos[]>('kos.json', kosSeed as Kos[]),
+  initialRooms
+);
 
 const state: KostelleDatabaseState = {
   kosList: initialKos,
   roomUnits: initialRooms,
-  applications: readJsonFile<RentalApplication[]>('applications.json', []),
-  invoices: readJsonFile<Invoice[]>('invoices.json', []),
-  notifications: readJsonFile<NotificationItem[]>('notifications.json', []),
-  accounts: readJsonFile<Record<string, RegisteredAccount>>('accounts.json', {}),
+  applications: readJsonFile<RentalApplication[]>(
+    'applications.json',
+    applicationsSeed as RentalApplication[]
+  ),
+  invoices: readJsonFile<Invoice[]>('invoices.json', invoicesSeed as Invoice[]),
+  notifications: readJsonFile<NotificationItem[]>(
+    'notifications.json',
+    notificationsSeed as NotificationItem[]
+  ),
+  accounts: readJsonFile<Record<string, RegisteredAccount>>(
+    'accounts.json',
+    accountsSeed as Record<string, RegisteredAccount>
+  ),
 };
 
 export function getDbState(): KostelleDatabaseState {

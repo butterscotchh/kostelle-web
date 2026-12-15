@@ -3,7 +3,7 @@ import { KostellaProvider, useKostella } from './context/KostellaContext';
 import { AppRoute } from './types/kostelle';
 import { isPendingApplicationStatus } from './utils/formatters';
 import { AppNavigation } from './components/AppNavigation';
-import { FeedbackToast } from './components/SharedWidgets';
+import { FeedbackToast, GetAppPopup } from './components/SharedWidgets';
 import { LandingPage } from './pages/auth/LandingPage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterPage } from './pages/auth/RegisterPage';
@@ -36,6 +36,7 @@ const KostellaAppShell: React.FC = () => {
     message: string;
     type: 'success' | 'error' | 'info';
   } | null>(null);
+  const [showGetAppPopup, setShowGetAppPopup] = useState(true);
 
   const showToast = useCallback(
     (message: string, type: 'success' | 'error' | 'info' = 'info') => {
@@ -181,6 +182,8 @@ const KostellaAppShell: React.FC = () => {
       )}
 
       <main className={!isAuthScreen ? 'pb-20 md:pb-8' : ''}>{renderPage()}</main>
+
+      <GetAppPopup open={showGetAppPopup} onClose={() => setShowGetAppPopup(false)} />
 
       <FeedbackToast
         message={toast?.message ?? null}

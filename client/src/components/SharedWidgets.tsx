@@ -1,5 +1,13 @@
 import React from 'react';
-import { Bell, CheckCircle2, Clock, CreditCard, Lock, AlertCircle, X } from 'lucide-react';
+import {
+  Bell,
+  CheckCircle2,
+  Clock,
+  CreditCard,
+  Lock,
+  AlertCircle,
+  X,
+} from 'lucide-react';
 import { NotificationItem } from '../types/kostelle';
 
 export const KostelleLogoMark: React.FC<{ size?: number; className?: string }> = ({
@@ -153,6 +161,40 @@ export const NotificationCard: React.FC<{ item: NotificationItem }> = ({ item })
         </div>
         <p className="text-sm text-[#4B5563] leading-relaxed">{item.description}</p>
         <p className="text-xs text-[#6B7280] mt-2 tabular-nums">{item.timestamp}</p>
+      </div>
+    </div>
+  );
+};
+
+export const GetAppPopup: React.FC<{
+  open: boolean;
+  onClose: () => void;
+}> = ({ open, onClose }) => {
+  if (!open) return null;
+
+  return (
+    <div
+      role="region"
+      aria-label="Get the App"
+      className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-40"
+    >
+      <div className="inline-flex items-center gap-1 bg-white border border-[#E5E7EB] rounded-xl p-1 shadow-lg shadow-[#111827]/10">
+        <a
+          href="https://github.com/butterscotchh/Kostelle-mobile/releases/tag/1.0.2"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-3.5 py-2 rounded-lg font-display text-xs font-bold tracking-tight text-[#4B3F35] hover:bg-[#F4F2EE] transition-colors whitespace-nowrap"
+        >
+          Get the App
+        </a>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Tutup tombol Get the App"
+          className="p-1.5 rounded-lg text-[#4B3F35]/70 hover:text-[#4B3F35] hover:bg-[#F4F2EE] transition-colors shrink-0"
+        >
+          <X className="w-4 h-4" />
+        </button>
       </div>
     </div>
   );
